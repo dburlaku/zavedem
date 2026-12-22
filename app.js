@@ -11,31 +11,16 @@ const film=(name,cv)=>{
   let all;return{draw,first:()=>im[0]||load(0),rest:()=>all||=(async()=>{const q=[...Array(N-1)].map((_,i)=>i+1);await Promise.all([1,2,3,4].map(async()=>{while(q.length)await load(q.shift())}))})()};
 };
 
-/* Заводная игрушка: ключ даёт завод, завод постепенно кончается */
-const toys={};
-for(const el of $$('.toy')){
-  const cv=$('canvas',el),name=el.dataset.toy;cv.width=+el.dataset.w;cv.height=+el.dataset.h;
-  const f=film(name,cv);let ph=0,en=0,run=0,t0=0,seen=false,drag=null;
-  const tick=t=>{const dt=Math.min(.06,(t-t0)/1000);t0=t;ph=(ph+dt*Math.min(1,en/2.2)*.62)%1;en=Math.max(0,en-dt);f.draw(Math.floor(ph*N));if(en>.02&&seen)run=requestAnimationFrame(tick);else run=0};
-  const go=()=>{if(!run&&en>0&&seen){t0=performance.now();run=requestAnimationFrame(tick)}};
-  const wind=s=>{en=Math.min(14,en+s);f.rest();go()};
-  $('.wind',el).onclick=()=>wind(6);
-  cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,0];cv.setPointerCapture(e.pointerId)};
-  cv.onpointermove=e=>{if(!drag)return;const d=Math.hypot(e.clientX-drag[0],e.clientY-drag[1]);drag=[e.clientX,e.clientY,drag[2]+d];wind(d/60)};
-  cv.onpointerup=()=>{if(drag&&drag[2]<6)wind(6);drag=null};cv.onpointercancel=()=>drag=null;
-  new IntersectionObserver(([x])=>{seen=x.isIntersecting;if(!seen)return;f.first();if(!el.met){el.met=1;if(!calm)f.rest().then(()=>{en=7;go()})}go()}).observe(cv);
-}
-
-/* Беспорядок и порядок: прокрутка или ползунок */
+/* Первый экран: прокрутка или ползунок раскладывает документы по участкам */
 {
-  const s=$('#order'),cv=$('canvas',s),r=$('#scrub'),f=film('order',cv);
+  const s=$('#top'),cv=$('canvas',s),r=$('#scrub'),f=film('flow',cv);
   if(!calm)s.classList.add('live');
-  new IntersectionObserver(([x],o)=>{if(x.isIntersecting){o.disconnect();f.first();f.rest()}},{rootMargin:'600px'}).observe(s);
+  f.first().then?.(f.rest)??f.rest();
   r.oninput=()=>f.draw(+r.value);
-  const pin=()=>{if(calm)return;const b=s.getBoundingClientRect(),sticky=getComputedStyle($('.pin',s)).position==='sticky',H=innerHeight;
-    if(b.bottom<0||b.top>H)return;
-    const p=sticky?(64-b.top)/(b.height-H+64)*1.25-.05:(H*.75-b.top)/(H*.7);
-    const k=Math.round(Math.max(0,Math.min(1,p))*(N-1));if(k!==pin.k){pin.k=k;r.value=k;f.draw(k)}};
+  const wide=matchMedia('(min-width:1001px) and (min-height:620px)');let k0=-1;
+  const pin=()=>{if(calm||s.closest('[hidden]'))return;const b=s.getBoundingClientRect(),H=innerHeight,c=cv.getBoundingClientRect();if(b.bottom<0)return;
+    const p=wide.matches?-(b.top-64)/(b.height-H+64)*1.2-.04:(H*.62-c.top)/(H*.55);
+    const k=Math.round(Math.max(0,Math.min(1,p))*(N-1));if(k!==k0){k0=k;r.value=k;f.draw(k)}};
   addEventListener('scroll',pin,{passive:true});
 }
 
