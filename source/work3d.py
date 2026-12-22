@@ -15,7 +15,7 @@ def mat(n,h,rough=.32,metal=0,coat=.6,emit=0):
     if emit: b.inputs['Emission Color'].default_value=lin(h); b.inputs['Emission Strength'].default_value=emit
     return m
 W=mat('w','#f6f6f3',.62,0,0);CO=mat('co','#bfc0bc',.7,0,0);GRA=mat('gra','#2a2d2f',.5,0,.1);MID=mat('mid','#8b8e8d',.6,0,0);O=mat('o','#ef4a1d',.5,0,.1);T1=mat('t1','#1d1f20',.7,0,0);LG=mat('lg','#d3d4cf',.65,0,0);KR=mat('kr','#d8d6cf',.75,0,0)
-FONT=bpy.data.fonts.load(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'golos600.ttf'))
+FONT=bpy.data.fonts.load('/home/user/b/golos600.ttf')
 IV=W;RD=O;YE=LG;BL=GRA;INK=T1;BR=GRA;ST=MID;PAP=W;GL=LG;PK=LG;DB=GRA
 def add(o,m,p=None):
     C.objects.link(o) if o.name not in C.objects else None
@@ -266,6 +266,39 @@ if name=='w_event':
             box((.2,.09,.01),(-.19,-.53,.072),O,.004,g)
     fl=photo(G,1.0,.72,1);fl.location=(-.75,.0,.75);fl.rotation_euler=(R(8),R(-10),R(-12))
     cam.update(tgt=(.1,0,.1),span=11.8,el=50,az=14)
+if name=='w_desk':
+    # одно окно браузера: сервисы стоят в нём плитками, последнюю ставят на место; то же самое в телефоне
+    box((10.6,6.0,.12),(0,0,-.06),LG,.03,G)
+    box((7.5,5.3,.16),(-1.2,0,.08),GRA,.08,G);z=.163
+    for i in range(3):cyl(.075,.012,(-4.6+i*.26,2.33,z),O if i==0 else MID,0,G,n=32)
+    box((4.6,.3,.012),(-1.0,2.33,z),T1,.004,G);box((1.7,.035,.006),(-2.3,2.33,z+.008),MID,0,G)
+    T=['Задачи','Документы','Клиенты','Календарь','Общий чат','Доступы']
+    for i,t in enumerate(T):
+        x=-3.6+(i%3)*2.4;y=.93-(i//3)*2.2;hot=i==2
+        if hot:box((2.2,2.0,.012),(x,y,z),T1,.004,G)
+        g=emp((x+(.22 if hot else 0),y+(.12 if hot else 0),z+(.75 if hot else .05)),(R(5) if hot else 0,R(-5) if hot else 0,R(-5) if hot else 0),G)
+        box((2.2,2.0,.09),(0,0,0),O if hot else W,.02,g);k=.048;A,B=(W,W) if hot else (GRA,CO)
+        text(t,.27,(-.93,.84,k),W if hot else T1,g)
+        if i==0:
+            for j,q in enumerate((1.2,.95,1.3)):box((.17,.17,.01),(-.84,.18-j*.36,k),O if j==0 else CO,0,g);box((q,.05,.006),(-.62+q/2,.18-j*.36,k),B,0,g)
+        if i==1:
+            for j in range(3):box((.52,.7,.012+j*.012),(-.62+j*.6,-.32,k),[GRA,MID,CO][j],0,g)
+        if i==2:
+            for j in range(3):cyl(.13,.012,(-.8,.16-j*.38,k),W,0,g,n=32);box((1.2-.2*j,.05,.006),(-.5+(1.2-.2*j)/2,.16-j*.38,k),W,0,g)
+        if i==3:
+            for a in range(5):
+                for b in range(3):box((.27,.24,.01),(-.78+a*.38,.12-b*.36,k),O if (a,b)==(3,1) else (GRA if (a+b*2)%4==0 else CO),0,g)
+        if i==4:
+            box((1.15,.34,.012),(-.35,.1,k),CO,0,g);box((1.15,.34,.012),(.35,-.34,k),GRA,0,g);box((.6,.2,.012),(-.62,-.72,k),CO,0,g)
+        if i==5:
+            for j in range(3):box((.9-.15*j,.05,.006),(-.93+(.9-.15*j)/2,.16-j*.38,k),B,0,g);box((.42,.2,.01),(.68,.16-j*.38,k),GRA if j<2 else CO,0,g);cyl(.075,.014,(.68+(.1 if j<2 else -.1),.16-j*.38,k+.004),W,0,g,n=32)
+    # справа то, за что больше не платят
+    for i,(dx,dy,r) in enumerate(((-.1,.12,9),(.1,-.1,-7),(0,0,3))):
+        g=emp((3.95+dx,-.75+dy,.05+i*.1),(0,0,R(r)),G);box((2.05,1.85,.09),(0,0,0),[MID,CO,CO][i],.02,g)
+        if i==2:
+            text('Отключили',.27,(-.86,.76,.048),T1,g)
+            for j,q in enumerate((1.2,.9,1.3)):box((q,.05,.006),(-.86+q/2,.1-j*.34,.048),MID,0,g)
+    cam.update(tgt=(-.05,0,.1),span=12.0,el=52,az=14)
 # floor catcher, light, camera
 zs=min((o.matrix_world@Vector(c)).z for o in (bpy.context.view_layer.update() or S.objects) if o.type in('MESH','CURVE') for c in o.bound_box)
 if name=='flow':zs=-.055
