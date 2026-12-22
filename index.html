@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Третья смена</title>
-<meta name="claude:search" content="Сайт «Третья смена»: автоматизация бизнеса, показанная через четыре кейса. У каждого кейса своя страница: маркировка, задачи и учёт времени, сквозной план производства, переход на новую учётную систему. Есть калькуляторы потерь, цены и контакт в Телеграме. Первый экран: ночной стол, где бумаги сами раскладываются по местам к утру. Один оранжевый акцент, 3D-сцены.">
+<meta name="claude:search" content="Сайт «Третья смена»: автоматизация бизнеса, показанная через четыре кейса. У каждого кейса своя страница: маркировка, задачи и учёт времени, сквозной план производства, переход на новую учётную систему. Есть калькуляторы потерь, цены и контакт в Телеграме. Первый экран: сутки на столе, где бумаги сами раскладываются по местам. Внизу запись на звонок: день, время, задача. Один оранжевый акцент, 3D-сцены.">
 <meta name="description" content="Находим, где компания теряет время и деньги, и автоматизируем это. Посмотрите четыре кейса и найдите похожую задачу.">
 <meta property="og:title" content="Автоматизируем то, что компания делает руками">
 <meta property="og:description" content="Автоматизация бизнеса. Посмотрите кейсы и найдите похожую задачу.">
@@ -17,27 +17,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1f20'/%3E%3Cpath fill='%23fff' d='M13 14h9v36h-9zM28 14h9v36h-9z'/%3E%3Cpath fill='%23ef4a1d' d='M43 14h9v36h-9z'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#1a1c1e">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#content">К содержанию</a>
 <header>
   <a class="logo" href="#home" aria-label="Третья смена, на главную">Третья смена</a>
-  <nav aria-label="Основное меню"><a href="#cases">Кейсы</a><a href="#how">Как работаем</a><a href="#price">Цены</a></nav>
-  <a class="btn" href="https://t.me/Dburlaku" target="_blank" rel="noopener">Телеграм</a>
+  <nav aria-label="Основное меню"><a href="#cases">Кейсы</a><a href="#how">Как работаем</a><a href="#price">Цены</a><a href="#contacts">Контакты</a></nav>
 </header>
 <main id="content">
 <div class="view" id="home">
   <section class="hero" id="top">
     <div class="pin">
-      <canvas width="1600" height="900" role="img" aria-label="Вечером на столе лежит стопка бумаг. Ночью они сами раскладываются по местам: заказы, план, сырьё, отгрузка. Утром на стол падает солнце, всё разложено"></canvas>
+      <canvas width="1600" height="900" role="img" aria-label="Сутки на рабочем столе: бумаги приходят днём и ночью и сами раскладываются по местам: заказы, план, сырьё, отгрузка"></canvas>
       <div class="copy">
         <h1>Автоматизируем то, что компания до&nbsp;сих пор делает руками</h1>
-        <p class="lead">Находим, где уходят время и деньги, наводим порядок в данных и связываем программы, которые у вас уже есть.</p>
-        <div class="acts"><a class="btn hot" href="#cases">Смотреть кейсы</a><a class="btn line" href="https://t.me/Dburlaku" target="_blank" rel="noopener">Написать в Телеграм</a></div>
+        <p class="lead">Находим, где уходят время и деньги, и&nbsp;связываем программы, которые у&nbsp;вас уже есть. Дальше рутина делается сама, круглые сутки.</p>
+        <div class="acts"><a class="btn hot" href="#contacts">Запланировать звонок</a><a class="btn line" href="#cases">Смотреть кейсы</a></div>
       </div>
-      <div class="watch"><span class="clock" id="clock">19:00</span><p id="say">Все ушли домой, бумаги остались на столе</p>
-        <input id="scrub" type="range" min="0" max="29" value="0" aria-label="Время: от вечера до утра" aria-valuetext="19:00"></div>
+      <div class="watch"><span class="clock" id="clock">09:00</span><p id="say">День начался, почта и&nbsp;чаты уже полны</p>
+        <input id="scrub" type="range" min="0" max="35" value="0" aria-label="Время суток: от утра до утра" aria-valuetext="09:00"></div>
     </div>
   </section>
 
@@ -85,7 +84,7 @@
     <p class="sub">Подписку на сами программы вы платите поставщику напрямую.</p>
   </section>
 
-  <section class="faq"><h2>Что обычно спрашивают</h2>
+  <section class="faq" id="faq"><h2>Что обычно спрашивают</h2>
     <details open><summary>Придётся менять все программы?</summary><p>Обычно нет. Учёт остаётся на месте, недостающее ставим рядом и связываем с ним. С 1С и другими учётными системами работать умеем.</p></details>
     <details><summary>Какой эффект вы обещаете?</summary><p>До разговора никакого. Сначала посчитаем на ваших цифрах и договоримся, по какому показателю судить о результате.</p></details>
     <details><summary>Что, если сотрудники не станут пользоваться?</summary><p>Поэтому сначала говорим с ними, а не только с руководителем. Берём инструмент, в котором рутины становится меньше, а не больше.</p></details>
@@ -94,7 +93,7 @@
   </section>
 </div>
 <div class="view" id="case-marking" hidden>
-  <section class="chead"><div class="copy"><p class="meta"><span class="done">Сделано</span></p><h1>Коды маркировки больше не переносят руками</h1><p class="lead">Производство с маркированной продукцией. Одни и те же данные вносили в учёт, в сервис маркировки и в электронные документы.</p><div class="acts"><a class="btn" href="#contacts" data-like="у нас похоже на ваш кейс «маркировка»">У нас похоже</a><a class="btn line" href="#cases">Все кейсы</a></div></div><img src="img/w_mark.webp" width="1400" height="900" alt="Коробки с кодами на конвейере проходят через сканер"></section>
+  <section class="chead"><div class="copy"><p class="meta"><span class="done">Сделано</span></p><h1>Коды маркировки больше не переносят руками</h1><p class="lead">Производство с маркированной продукцией. Одни и те же данные вносили в учёт, в сервис маркировки и в электронные документы.</p><div class="acts"><a class="btn" href="#contacts" data-like="у нас похоже на ваш кейс «маркировка»">Запланировать звонок</a><a class="btn line" href="#cases">Все кейсы</a></div></div><img src="img/w_mark.webp" width="1400" height="900" alt="Коробки с кодами на конвейере проходят через сканер"></section>
   <section class="story">
     <div><h2>Что мешало</h2><p>Каждая партия проходила через несколько программ, и между ними данные переносил человек.</p><p>Чем больше продукции, тем больше ручных шагов и мест, где можно ошибиться.</p></div>
     <div><h2>Что сделали</h2><ul class="yes"><li>Собрали операции маркировки в одной программе для рабочего места</li><li>Связали её с сервисом маркировки и электронным документооборотом</li><li>Выстроили действия в один порядок: сотрудник идёт по шагам</li></ul></div>
@@ -111,7 +110,7 @@
   <a class="next" href="#case-tasks"><span>Следующий кейс</span><b>Заявки шли отовсюду, часы сводили в конце месяца</b></a>
 </div>
 <div class="view" id="case-tasks" hidden>
-  <section class="chead"><div class="copy"><p class="meta"><span class="done">Сделано</span></p><h1>От заявки клиента до акта в одной системе</h1><p class="lead">Сервисная компания, несколько клиентов. Заявки приходили по почте, в мессенджерах и по телефону, а часы собирали вручную в конце месяца.</p><div class="acts"><a class="btn" href="#contacts" data-like="у нас похоже на ваш кейс «задачи и учёт времени»">У нас похоже</a><a class="btn line" href="#cases">Все кейсы</a></div></div><img src="img/w_task.webp" width="1400" height="900" alt="Доска с заявками: новые, в работе, готово"></section>
+  <section class="chead"><div class="copy"><p class="meta"><span class="done">Сделано</span></p><h1>От заявки клиента до акта в одной системе</h1><p class="lead">Сервисная компания, несколько клиентов. Заявки приходили по почте, в мессенджерах и по телефону, а часы собирали вручную в конце месяца.</p><div class="acts"><a class="btn" href="#contacts" data-like="у нас похоже на ваш кейс «задачи и учёт времени»">Запланировать звонок</a><a class="btn line" href="#cases">Все кейсы</a></div></div><img src="img/w_task.webp" width="1400" height="900" alt="Доска с заявками: новые, в работе, готово"></section>
   <section class="story">
     <div><h2>Что мешало</h2><p>Задачи вели в разных инструментах, и следить за сроками было трудно.</p><p>Закрытие месяца превращалось в сбор часов по людям, а потом в ручной перенос в бухгалтерию.</p></div>
     <div><h2>Что сделали</h2><ul class="yes"><li>Доски задач со сроками, ответственными и напоминаниями</li><li>Портал, где клиент сам заводит обращение и видит его статус</li><li>Учёт времени по задачам и проектам, порядок закрытия месяца</li><li>Передача часов в бухгалтерию и подготовка актов</li><li>ИИ-помощник, который отвечает на вопросы по системе в пределах прав сотрудника</li></ul></div>
@@ -122,7 +121,7 @@
   <a class="next" href="#case-plan"><span>Следующий кейс</span><b>План разваливался от каждого нового заказа</b></a>
 </div>
 <div class="view" id="case-plan" hidden>
-  <section class="chead"><div class="copy"><p class="meta"><span class="wip">В работе, запуск первой версии планируем в апреле 2027</span></p><h1>Один план для продаж, выпуска, сырья и отгрузок</h1><p class="lead">Производство с короткими сроками годности. Клиент меняет заказ, и за ним меняется всё: выпуск, сырьё, смены, отгрузка.</p><div class="acts"><a class="btn" href="#contacts" data-like="у нас похоже на ваш кейс «сквозной план производства»">У нас похоже</a><a class="btn line" href="#cases">Все кейсы</a></div></div><img src="img/w_plan.webp" width="1400" height="900" alt="План недели: изменённый заказ тянет за собой сырьё, выпуск, смены и отгрузку"></section>
+  <section class="chead"><div class="copy"><p class="meta"><span class="wip">В работе, запуск первой версии планируем в апреле 2027</span></p><h1>Один план для продаж, выпуска, сырья и отгрузок</h1><p class="lead">Производство с короткими сроками годности. Клиент меняет заказ, и за ним меняется всё: выпуск, сырьё, смены, отгрузка.</p><div class="acts"><a class="btn" href="#contacts" data-like="у нас похоже на ваш кейс «сквозной план производства»">Запланировать звонок</a><a class="btn line" href="#cases">Все кейсы</a></div></div><img src="img/w_plan.webp" width="1400" height="900" alt="План недели: изменённый заказ тянет за собой сырьё, выпуск, смены и отгрузку"></section>
   <section class="story">
     <div><h2>Что мешало</h2><p>Каждое подразделение вело свой расчёт. После изменения заказа планы согласовывали вручную.</p><p>Нехватку сырья или людей трудно было увидеть заранее.</p></div>
     <div><h2>Что делаем</h2><ul class="yes"><li>Общий расчёт: заказы, прогноз, остатки, рецептуры, оборудование, графики смен</li><li>Пересчёт всей цепочки, когда меняется заказ</li><li>Потребность в сырье и людях по дням</li><li>Подбор партий к отгрузке с учётом сроков годности</li><li>Обмен с учётной системой в обе стороны: учёт остаётся на месте</li></ul></div>
@@ -153,7 +152,7 @@
   <a class="next" href="#case-erp"><span>Следующий кейс</span><b>Старая учётная система мешала расти</b></a>
 </div>
 <div class="view" id="case-erp" hidden>
-  <section class="chead"><div class="copy"><p class="meta"><span class="wip">В работе</span></p><h1>Переезд на новую учётную систему</h1><p class="lead">Производство работает в устаревшей программе. Её меняют, чтобы развивать учёт и связать его с другими системами.</p><div class="acts"><a class="btn" href="#contacts" data-like="у нас похоже на ваш кейс «переход на новую учётную систему»">У нас похоже</a><a class="btn line" href="#cases">Все кейсы</a></div></div><img src="img/w_erp.webp" width="1400" height="900" alt="Данные переходят из старой системы в новую, собранную из модулей"></section>
+  <section class="chead"><div class="copy"><p class="meta"><span class="wip">В работе</span></p><h1>Переезд на новую учётную систему</h1><p class="lead">Производство работает в устаревшей программе. Её меняют, чтобы развивать учёт и связать его с другими системами.</p><div class="acts"><a class="btn" href="#contacts" data-like="у нас похоже на ваш кейс «переход на новую учётную систему»">Запланировать звонок</a><a class="btn line" href="#cases">Все кейсы</a></div></div><img src="img/w_erp.webp" width="1400" height="900" alt="Данные переходят из старой системы в новую, собранную из модулей"></section>
   <section class="story">
     <div><h2>Что мешало</h2><p>У производства, склада и руководства разные требования к системе, и их нужно свести вместе.</p><p>Просто заменить программу мало: путаница переехала бы вместе с данными.</p></div>
     <div><h2>Что делаем</h2><ul class="yes"><li>Собираем требования производства, склада и руководства</li><li>Разбираем, какие процессы перенести, а какие упростить</li><li>Готовим обмен данными с остальными программами</li><li>Координируем всех участников перехода</li></ul></div>
@@ -164,14 +163,29 @@
   <a class="next" href="#case-marking"><span>Следующий кейс</span><b>Коды маркировки переносили руками</b></a>
 </div>
 </main>
-<section class="contact dark" id="contacts">
-  <div><h2>Опишите задачу одной фразой</h2><p>Текст откроется в Телеграме, отправите его сами. Сайт ничего не сохраняет.</p></div>
-  <div><label class="ta" for="task">Ваша задача
-      <textarea id="task" rows="3" placeholder="Например: каждое утро переносим заказы из почты в таблицу"></textarea></label><a class="btn hot" id="tg" href="https://t.me/Dburlaku" target="_blank" rel="noopener">Написать в Телеграм</a><p class="handle">Или найдите нас по имени <a href="https://t.me/Dburlaku" target="_blank" rel="noopener">@Dburlaku</a></p></div>
+<section class="contact" id="contacts">
+  <div><h2>Запланировать звонок</h2><p>Расскажете, что у&nbsp;вас делают руками. Мы скажем, стоит&nbsp;ли это автоматизировать и&nbsp;с&nbsp;чего начать.</p></div>
+  <form id="book">
+    <fieldset><legend>День</legend><div class="chips" id="days"></div></fieldset>
+    <fieldset><legend>Время, по&nbsp;Москве</legend><div class="chips" id="hours"></div></fieldset>
+    <label class="ta" for="task">Задача, если хотите рассказать заранее
+      <textarea id="task" rows="2" placeholder="Например: каждое утро переносим заказы из почты в таблицу"></textarea></label>
+    <a class="btn hot" id="tg" href="https://t.me/Dburlaku" target="_blank" rel="noopener">Запланировать звонок</a>
+    <p class="handle">Откроется готовая заявка в&nbsp;Телеграме. Отправьте&nbsp;её, и&nbsp;мы подтвердим время.</p>
+  </form>
 </section>
-<footer><a class="logo" href="#home">Третья смена</a><p>Цены ориентировочные, точную назовём до начала работы.</p></footer>
+<footer>
+  <div class="fgrid">
+    <div class="now"><p id="now">Программы работают круглые сутки</p><div class="day" id="day" aria-hidden="true"></div></div>
+    <nav aria-label="Кейсы"><b>Кейсы</b><a href="#case-marking">Маркировка</a><a href="#case-tasks">Заявки и&nbsp;учёт времени</a><a href="#case-plan">План производства</a><a href="#case-erp">Новая учётная система</a></nav>
+    <nav aria-label="О работе"><b>О&nbsp;работе</b><a href="#how">Как работаем</a><a href="#price">Цены</a><a href="#faq">Частые вопросы</a></nav>
+    <nav aria-label="Связь"><b>Связь</b><a href="#contacts">Запланировать звонок</a><a href="https://t.me/Dburlaku" target="_blank" rel="noopener">Телеграм @Dburlaku</a></nav>
+  </div>
+  <a class="big" href="#home" aria-label="Третья смена, на главную"><span aria-hidden="true">Третья смена</span></a>
+  <div class="fend"><span id="year">© Третья смена</span><span>Цены ориентировочные, точную назовём до&nbsp;начала работы</span></div>
+</footer>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id!=='scrub')was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

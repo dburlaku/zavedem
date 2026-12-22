@@ -1,6 +1,6 @@
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,N=30,pad=n=>String(n).padStart(2,'0');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,N=36,pad=n=>String(n).padStart(2,'0');
 const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
 
 /* Кадры 3D-сцены: первый сразу, остальные следом; пока кадр не загружен, показываем ближайший готовый */
@@ -11,11 +11,11 @@ const film=(name,cv)=>{
   let all;return{draw,first:()=>im[0]||load(0),rest:()=>all||=(async()=>{const q=[...Array(N-1)].map((_,i)=>i+1);await Promise.all([1,2,3,4].map(async()=>{while(q.length)await load(q.shift())}))})()};
 };
 
-/* Первый экран: прокрутка или ползунок ведёт стол от вечера к утру */
+/* Первый экран: прокрутка или ползунок ведёт стол через целые сутки */
 {
-  const s=$('#top'),cv=$('canvas',s),r=$('#scrub'),clock=$('#clock'),say=$('#say'),f=film('night',cv);
-  const lines=[[0,'Все ушли домой, бумаги остались на\u00a0столе'],[.1,'Заказы из\u00a0почты и\u00a0чатов попадают в\u00a0учёт'],[.42,'Остатки сверены, план пересчитан'],[.76,'К\u00a0началу дня всё на\u00a0местах']];
-  const show=k=>{const t=k/(N-1),m=Math.round(t*72)*10,h=(19+Math.floor(m/60))%24;f.draw(k);r.value=k;
+  const s=$('#top'),cv=$('canvas',s),r=$('#scrub'),clock=$('#clock'),say=$('#say'),f=film('day',cv);
+  const lines=[[0,'День начался, почта и\u00a0чаты уже полны'],[.1,'Заказы попадают в\u00a0учёт, как только приходят'],[.38,'Люди ушли домой, работа продолжается'],[.6,'Пришёл новый заказ, план пересчитан'],[.86,'Всё на\u00a0местах, можно брать новое']];
+  const show=k=>{const t=k/(N-1),m=Math.round(t*144)*10+540,h=Math.floor(m/60)%24;f.draw(k);r.value=k;
     clock.textContent=r.ariaValueText=pad(h)+':'+pad(m%60);const l=lines.findLast(x=>t>=x[0])[1];if(say.textContent!==l)say.textContent=l};
   if(!calm)s.classList.add('live');
   Promise.resolve(f.first()).then(f.rest);
@@ -37,9 +37,23 @@ for(const i of['m-w','m-u','m-h','m-c'])$('#'+i).addEventListener('input',med);
 for(const i of['c-r','m-w','m-u','m-c'])$('#'+i).addEventListener('change',e=>{e.target.value=nf.format(num(i))});
 small();med();
 
-/* Текст задачи уходит в Телеграм вместе со ссылкой */
-const tg=()=>{const f=$('#task'),t=f.value.trim(),like=t&&t===f.like;$('#tg').href='https://t.me/Dburlaku'+(t?'?text='+encodeURIComponent('Здравствуйте! '+(like?t[0].toUpperCase()+t.slice(1)+'.':'Наша задача: '+t)):'')};
-$('#task').addEventListener('input',tg);tg();
+/* Запись на звонок: ближайшие рабочие дни, заявка уходит готовым сообщением в Телеграм */
+{
+  const now=new Date(),msk=new Date(now.getTime()+(now.getTimezoneOffset()+180)*6e4),d=new Date(msk.getFullYear(),msk.getMonth(),msk.getDate()),days=[];
+  const off=x=>x.getDay()%6===0||x.getMonth()===0&&x.getDate()<9||x.getMonth()===11&&x.getDate()===31;
+  while(days.length<6){d.setDate(d.getDate()+1);if(!off(d))days.push(new Date(d))}
+  const say=(x,o)=>x.toLocaleDateString('ru-RU',o),chip=(n,v,t,i,on)=>`<label><input type="radio" name="${n}" id="${n}${i}" value="${v}"${on?' checked':''}><span>${t}</span></label>`;
+  $('#days').innerHTML=days.map((x,i)=>chip('d',say(x,{weekday:'long',day:'numeric',month:'long'}),`<b>${say(x,{day:'numeric',month:'short'}).replace('.','')}</b> ${say(x,{weekday:'short'})}`,i,!i)).join('');
+  $('#hours').innerHTML=['10:00','11:00','12:00','14:00','16:00','17:00'].map((x,i)=>chip('h',x,x,i,i===2)).join('');
+  const form=$('#book'),tg=()=>{const f=$('#task'),t=f.value.trim(),v=n=>$(`[name=${n}]:checked`).value,like=t&&t===f.like;
+    $('#tg').href='https://t.me/Dburlaku?text='+encodeURIComponent(`Здравствуйте! Хочу запланировать звонок: ${v('d')}, ${v('h')} по Москве.`+(t?(like?' '+t[0].toUpperCase()+t.slice(1)+'.':' Задача: '+t):''))};
+  form.addEventListener('input',tg);form.onsubmit=e=>e.preventDefault();tg();
+
+  /* Подвал: сутки из 24 полос, горит текущий час */
+  const bars=$('#day');bars.innerHTML='<i></i>'.repeat(24);
+  const tick=()=>{const t=new Date().toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'});[...bars.children].forEach((b,i)=>b.classList.toggle('on',i===+t.slice(0,2)));$('#now').innerHTML=`Сейчас <b>${t}</b> в&nbsp;Москве. Программы работают круглые сутки`};
+  tick();setInterval(tick,2e4);$('#year').textContent=`© ${msk.getFullYear()} Третья смена`;
+}
 $$('[data-like]').forEach(a=>a.onclick=()=>{const t=$('#task');if(!t.value.trim()||t.value===t.like){t.value=t.like=a.dataset.like;t.dispatchEvent(new Event('input',{bubbles:true}))}});
 
 /* Страницы: у каждой свой заголовок вкладки, «Назад» возвращает на прежнее место */
