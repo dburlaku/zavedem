@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Третья смена</title>
-<meta name="claude:search" content="Сайт «Третья смена»: автоматизация бизнеса, показанная через четыре кейса. У каждого кейса своя страница: маркировка, задачи и учёт времени, сквозной план производства, переход на новую учётную систему. Есть калькуляторы потерь, цены и контакт в Телеграме. Светлый нейтральный фон, один оранжевый акцент, 3D-сцены с рабочими документами, планом и коробками с кодами.">
+<meta name="claude:search" content="Сайт «Третья смена»: автоматизация бизнеса, показанная через четыре кейса. У каждого кейса своя страница: маркировка, задачи и учёт времени, сквозной план производства, переход на новую учётную систему. Есть калькуляторы потерь, цены и контакт в Телеграме. Первый экран: ночной стол, где бумаги сами раскладываются по местам к утру. Один оранжевый акцент, 3D-сцены.">
 <meta name="description" content="Находим, где компания теряет время и деньги, и автоматизируем это. Посмотрите четыре кейса и найдите похожую задачу.">
 <meta property="og:title" content="Автоматизируем то, что компания делает руками">
 <meta property="og:description" content="Автоматизация бизнеса. Посмотрите кейсы и найдите похожую задачу.">
@@ -15,8 +15,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1f20'/%3E%3Cpath fill='%23fff' d='M14 14h24v36H14v-8h16v-6H18v-8h12v-6H14z'/%3E%3Crect x='42' y='42' width='10' height='10' fill='%23ef4a1d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1f20'/%3E%3Cpath fill='%23fff' d='M13 14h9v36h-9zM28 14h9v36h-9z'/%3E%3Cpath fill='%23ef4a1d' d='M43 14h9v36h-9z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1a1c1e">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#content">К содержанию</a>
@@ -29,13 +30,14 @@
 <div class="view" id="home">
   <section class="hero" id="top">
     <div class="pin">
+      <canvas width="1600" height="900" role="img" aria-label="Вечером на столе лежит стопка бумаг. Ночью они сами раскладываются по местам: заказы, план, сырьё, отгрузка. Утром на стол падает солнце, всё разложено"></canvas>
       <div class="copy">
         <h1>Автоматизируем то, что компания до&nbsp;сих пор делает руками</h1>
-        <p class="lead">Находим, где уходят время и деньги, наводим порядок в данных и связываем программы, которые у вас уже есть.</p>
-        <div class="acts"><a class="btn" href="#cases">Смотреть кейсы</a><a class="btn line" href="https://t.me/Dburlaku" target="_blank" rel="noopener">Написать в Телеграм</a></div>
+        <p class="lead">Находим, где уходят время и деньги, наводим порядок в данных и связываем программы, которые у вас уже есть.</p>
+        <div class="acts"><a class="btn hot" href="#cases">Смотреть кейсы</a><a class="btn line" href="https://t.me/Dburlaku" target="_blank" rel="noopener">Написать в Телеграм</a></div>
       </div>
-      <div class="scene"><canvas width="1300" height="836" role="img" aria-label="Письма, чаты и таблицы лежат вразброс, затем раскладываются по четырём участкам: заказы, план, сырьё, отгрузка"></canvas>
-        <label class="scrub" for="scrub"><span>Как сейчас</span><input id="scrub" type="range" min="0" max="23" value="0" aria-label="От беспорядка к порядку"><span>Как может быть</span></label></div>
+      <div class="watch"><span class="clock" id="clock">19:00</span><p id="say">Все ушли домой, бумаги остались на столе</p>
+        <input id="scrub" type="range" min="0" max="29" value="0" aria-label="Время: от вечера до утра" aria-valuetext="19:00"></div>
     </div>
   </section>
 
@@ -169,7 +171,7 @@
 </section>
 <footer><a class="logo" href="#home">Третья смена</a><p>Цены ориентировочные, точную назовём до начала работы.</p></footer>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id!=='scrub')was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

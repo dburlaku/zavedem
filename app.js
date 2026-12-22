@@ -1,6 +1,6 @@
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,N=24,pad=n=>String(n).padStart(2,'0');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,N=30,pad=n=>String(n).padStart(2,'0');
 const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
 
 /* Кадры 3D-сцены: первый сразу, остальные следом; пока кадр не загружен, показываем ближайший готовый */
@@ -11,17 +11,20 @@ const film=(name,cv)=>{
   let all;return{draw,first:()=>im[0]||load(0),rest:()=>all||=(async()=>{const q=[...Array(N-1)].map((_,i)=>i+1);await Promise.all([1,2,3,4].map(async()=>{while(q.length)await load(q.shift())}))})()};
 };
 
-/* Первый экран: прокрутка или ползунок раскладывает документы по участкам */
+/* Первый экран: прокрутка или ползунок ведёт стол от вечера к утру */
 {
-  const s=$('#top'),cv=$('canvas',s),r=$('#scrub'),f=film('flow',cv);
+  const s=$('#top'),cv=$('canvas',s),r=$('#scrub'),clock=$('#clock'),say=$('#say'),f=film('night',cv);
+  const lines=[[0,'Все ушли домой, бумаги остались на\u00a0столе'],[.1,'Заказы из\u00a0почты и\u00a0чатов попадают в\u00a0учёт'],[.42,'Остатки сверены, план пересчитан'],[.76,'К\u00a0началу дня всё на\u00a0местах']];
+  const show=k=>{const t=k/(N-1),m=Math.round(t*72)*10,h=(19+Math.floor(m/60))%24;f.draw(k);r.value=k;
+    clock.textContent=r.ariaValueText=pad(h)+':'+pad(m%60);const l=lines.findLast(x=>t>=x[0])[1];if(say.textContent!==l)say.textContent=l};
   if(!calm)s.classList.add('live');
-  f.first().then?.(f.rest)??f.rest();
-  r.oninput=()=>f.draw(+r.value);
-  const wide=matchMedia('(min-width:1001px) and (min-height:620px)');let k0=-1;
+  Promise.resolve(f.first()).then(f.rest);
+  r.oninput=()=>show(+r.value);
+  const wide=matchMedia('(min-width:1001px) and (min-height:620px)');let k0=0;
   const pin=()=>{if(calm||s.closest('[hidden]'))return;const b=s.getBoundingClientRect(),H=innerHeight,c=cv.getBoundingClientRect();if(b.bottom<0)return;
-    const p=wide.matches?-(b.top-64)/(b.height-H+64)*1.2-.04:(H*.62-c.top)/(H*.55);
-    const k=Math.round(Math.max(0,Math.min(1,p))*(N-1));if(k!==k0){k0=k;r.value=k;f.draw(k)}};
-  addEventListener('scroll',pin,{passive:true});
+    const p=wide.matches?-(b.top-64)/(b.height-H+64)*1.15-.03:(H*.5-c.top)/(H*.45);
+    const k=Math.round(Math.max(0,Math.min(1,p))*(N-1));if(k!==k0){k0=k;show(k)}};
+  show(0);addEventListener('scroll',pin,{passive:true});
 }
 
 /* Калькуляторы */
