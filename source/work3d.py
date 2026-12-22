@@ -220,6 +220,52 @@ if name=='w_erp':
     for i in range(4):
         g=card('',['Заказы','Склад','Цены','Партии'][i],G,1.25,.86,False,.04);g.location=(-1.62+i*.62,-1.15-.12*(i%2),[2.75,2.95,2.75,2.2][i]-.0);g.rotation_euler=(R(72),R([-14,-4,8,20][i]),R(4))
     cam.update(tgt=(.1,0,1.45),span=10.2,el=20,az=24)
+if name=='w_park':
+    box((10.4,6.4,.12),(0,0,-.06),LG,.03,G)
+    def car(x,y,m,rz=0):
+        g=emp((x,y,0),(0,0,rz),G);box((.78,1.62,.3),(0,0,.31),m,.09,g,s=5) if 0 else box((.78,1.62,.3),(0,0,.31),m,.09,g)
+        box((.66,.86,.25),(0,-.08,.56),GRA if m is not GRA else T1,.09,g);box((.6,.62,.03),(0,-.08,.69),m,.012,g)
+        for a in(-.36,.36):
+            for b in(-.5,.5):cyl(.15,.1,(a,b,.15),T1,.02,g,(0,R(90),0),32)
+        return g
+    xs=[-4.2+i*1.15 for i in range(7)];full=[(0,0),(1,0),(3,0),(4,0),(6,0),(0,1),(2,1),(3,1),(5,1)];cols=[W,GRA,W,W,MID,GRA,W,W,GRA]
+    for r,y in enumerate((1.95,-1.95)):
+        for i in range(8):box((.035,1.9,.008),(-4.775+i*1.15,y,.004),W,0,G)
+        box((8.05,.035,.008),(-.75,y+(.95 if r==0 else -.95),.004),W,0,G)
+    for (i,r),m in zip(full,cols):car(xs[i],(1.95,-1.95)[r],m,pi*(r==1))
+    # свободные места отмечены, туда же ведёт путь
+    for i,r in((2,0),(5,0),(1,1),(4,1),(6,1)):box((.3,.3,.012),(xs[i],(1.95,-1.95)[r],.006),CO,.004,G)
+    tx=xs[5];box((.3,.3,.02),(tx,1.95,.012),O,.004,G);box((3.0,.06,.02),(tx+1.5+.0,-.0,.012),O,0,G);box((.06,1.75,.02),(tx,.86,.012),O,0,G)
+    car(3.55,0,O,R(90));
+    for y in(-1.0,1.0):box((.22,.22,.95),(4.55,y,.475),GRA,.03,G)
+    b=emp((4.55,-1.0,.85),(R(52),0,0),G);box((.09,1.9,.09),(0,.95,0),W,.02,b)
+    for k in range(3):box((.095,.2,.095),(0,.45+k*.55,0),O,.01,b)
+    p=emp((3.45,2.55,0),(0,0,R(-6)),G);box((.12,.12,1.5),(0,.1,.75),GRA,.02,p);box((2.2,.14,1.05),(0,0,1.75),GRA,.04,p)
+    text('Свободно',.3,(-.9,-.075,2.15),W,p,(R(90),0,0));text('5',.62,(-.9,-.075,1.8),O,p,(R(90),0,0))
+    for i in range(4):box((.17,.02,.3 if i<3 else .3),(.05+i*.24,-.075,1.6),W if i<3 else MID,0,p) if 0 else None
+    cam.update(tgt=(.1,.1,.35),span=12.4,el=43,az=18)
+if name=='w_event':
+    box((10.2,5.6,.12),(0,0,-.06),LG,.03,G)
+    def photo(p,w=1.5,h=1.05,k=0,th=.05,frame=W):
+        g=emp(p=p);box((w,h,th),(0,0,0),frame,.014,g);z=th/2+.004;box((w-.16,h-.16,.006),(0,0,z),[MID,CO,GRA][k%3],0,g)
+        cyl(.09*w/1.5,.004,(w*.24,h*.17,z+.005),W,0,g,n=32)
+        a=w-.16;b=(h-.16)/2;poly([(-a/2,-b),(a*.18,-b),(-a*.16,b*.35)],.004,T1 if k%3!=2 else MID,0,g,(0,0,z+.007),(R(-90),0,0)) if 0 else None
+        mesh([(-a/2,-b,0),(a*.22,-b,0),(-a*.14,b*.3,0)],[(0,1,2)],T1 if k%3!=2 else MID,0,g,(0,0,z+.006));mesh([(-a*.1,-b,0),(a/2,-b,0),(a*.2,b*-.05,0)],[(0,1,2)],GRA if k%3!=2 else CO,0,g,(0,0,z+.008))
+        return g
+    random.seed(4)
+    for i in range(6):
+        g=photo(G,1.9,1.35,i);g.location=(-3.35+random.uniform(-.28,.28),random.uniform(-.35,.35),.05+i*.075);g.rotation_euler=(0,0,random.uniform(-.45,.45) if i<5 else R(-7))
+    ys=[1.75,0,-1.75];xs=[1.15,2.95,4.35]
+    box((.06,3.5,.03),(-.75,0,.02),O,0,G);box((1.35,.06,.03),(-1.4,0,.02),O,0,G)
+    for y in ys:box((5.0,.06,.03),(1.75,y,.02),O,0,G)
+    for r,y in enumerate(ys):
+        for c,x in enumerate((.55,2.4,4.25)):
+            g=emp((x,y,.1),(0,0,0),G);box((.86,1.52,.12),(0,0,0),GRA,.05,g);box((.74,1.36,.012),(0,0,.062),W,.02,g)
+            q=photo(g,.66,.5,r+c,.012,W);q.location=(0,.36,.074)
+            for j,wq in enumerate((.5,.56,.34)):box((wq,.03,.004),(-.29+wq/2,-.06-j*.12,.071),CO,0,g)
+            box((.2,.09,.01),(-.19,-.53,.072),O,.004,g)
+    fl=photo(G,1.0,.72,1);fl.location=(-.75,.0,.75);fl.rotation_euler=(R(8),R(-10),R(-12))
+    cam.update(tgt=(.1,0,.1),span=11.8,el=50,az=14)
 # floor catcher, light, camera
 zs=min((o.matrix_world@Vector(c)).z for o in (bpy.context.view_layer.update() or S.objects) if o.type in('MESH','CURVE') for c in o.bound_box)
 if name=='flow':zs=-.055

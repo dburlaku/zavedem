@@ -4,8 +4,9 @@
 
 Посмотреть у себя: `python3 -m http.server` в этой папке, затем открыть http://localhost:8000.
 
-- `index.html`: тексты главной и четырёх кейсов
+- `index.html`: тексты главной и шести кейсов
 - `style.css`, `app.js`: оформление и поведение
+- адрес страницы записи на звонок вписывается в `CALL` в `app.js`
 - `img/`: 3D-иллюстрации, папка `day` содержит кадры первого экрана за целые сутки
 - `source/day3d.py`: свет и сцены для Blender (пакет `bpy`), предметы берёт из `source/work3d.py`; `source/day2webp.py` переводит рендеры из папки `renders` в WebP
 - `fonts/`: Geologica и Golos Text, лицензия SIL Open Font License 1.1

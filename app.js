@@ -37,24 +37,19 @@ for(const i of['m-w','m-u','m-h','m-c'])$('#'+i).addEventListener('input',med);
 for(const i of['c-r','m-w','m-u','m-c'])$('#'+i).addEventListener('change',e=>{e.target.value=nf.format(num(i))});
 small();med();
 
-/* Запись на звонок: ближайшие рабочие дни, заявка уходит готовым сообщением в Телеграм */
+/* Запись на звонок. CALL: адрес страницы записи (Google Календарь с Meet или другой сервис), она откроется в новом окне.
+   Пока адрес пуст, кнопка внизу открывает готовое сообщение в Телеграме, остальные ведут к ней. */
 {
-  const now=new Date(),msk=new Date(now.getTime()+(now.getTimezoneOffset()+180)*6e4),d=new Date(msk.getFullYear(),msk.getMonth(),msk.getDate()),days=[];
-  const off=x=>x.getDay()%6===0||x.getMonth()===0&&x.getDate()<9||x.getMonth()===11&&x.getDate()===31;
-  while(days.length<6){d.setDate(d.getDate()+1);if(!off(d))days.push(new Date(d))}
-  const say=(x,o)=>x.toLocaleDateString('ru-RU',o),chip=(n,v,t,i,on)=>`<label><input type="radio" name="${n}" id="${n}${i}" value="${v}"${on?' checked':''}><span>${t}</span></label>`;
-  $('#days').innerHTML=days.map((x,i)=>chip('d',say(x,{weekday:'long',day:'numeric',month:'long'}),`<b>${say(x,{day:'numeric',month:'short'}).replace('.','')}</b> ${say(x,{weekday:'short'})}`,i,!i)).join('');
-  $('#hours').innerHTML=['10:00','11:00','12:00','14:00','16:00','17:00'].map((x,i)=>chip('h',x,x,i,i===2)).join('');
-  const form=$('#book'),tg=()=>{const f=$('#task'),t=f.value.trim(),v=n=>$(`[name=${n}]:checked`).value,like=t&&t===f.like;
-    $('#tg').href='https://t.me/Dburlaku?text='+encodeURIComponent(`Здравствуйте! Хочу запланировать звонок: ${v('d')}, ${v('h')} по Москве.`+(t?(like?' '+t[0].toUpperCase()+t.slice(1)+'.':' Задача: '+t):''))};
-  form.addEventListener('input',tg);form.onsubmit=e=>e.preventDefault();tg();
+  const CALL='',call=$('#call');
+  const ask=like=>'https://t.me/Dburlaku?text='+encodeURIComponent('Здравствуйте! Хочу запланировать звонок.'+(like?' '+like[0].toUpperCase()+like.slice(1)+'.':''));
+  call.href=CALL||ask();
+  $$('[data-call]').forEach(a=>{if(CALL){a.href=CALL;a.target='_blank';a.rel='noopener'}else a.addEventListener('click',()=>call.href=ask(a.dataset.like))});
 
   /* Подвал: сутки из 24 полос, горит текущий час */
   const bars=$('#day');bars.innerHTML='<i></i>'.repeat(24);
   const tick=()=>{const t=new Date().toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'});[...bars.children].forEach((b,i)=>b.classList.toggle('on',i===+t.slice(0,2)));$('#now').innerHTML=`Сейчас <b>${t}</b> в&nbsp;Москве. Программы работают круглые сутки`};
-  tick();setInterval(tick,2e4);$('#year').textContent=`© ${msk.getFullYear()} Третья смена`;
+  tick();setInterval(tick,2e4);$('#year').textContent=`© ${new Date().getFullYear()} Третья смена`;
 }
-$$('[data-like]').forEach(a=>a.onclick=()=>{const t=$('#task');if(!t.value.trim()||t.value===t.like){t.value=t.like=a.dataset.like;t.dispatchEvent(new Event('input',{bubbles:true}))}});
 
 /* Страницы: у каждой свой заголовок вкладки, «Назад» возвращает на прежнее место */
 const views=$$('.view'),title=document.title,places={};let now=location.hash,byLink=false;
