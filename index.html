@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Заведём</title>
-<meta name="claude:search" content="Сайт «Заведём»: автоматизация бизнеса, показанная через четыре кейса. У каждого кейса своя страница: маркировка, задачи и учёт времени, сквозной план производства, переход на новую учётную систему. Есть калькуляторы потерь, цены и контакт в Телеграме. Светлый нейтральный фон, один оранжевый акцент, 3D-сцены с рабочими документами, планом и коробками с кодами.">
+<title>Стык</title>
+<meta name="claude:search" content="Сайт «Стык»: автоматизация бизнеса, показанная через четыре кейса. У каждого кейса своя страница: маркировка, задачи и учёт времени, сквозной план производства, переход на новую учётную систему. Есть калькуляторы потерь, цены и контакт в Телеграме. Светлый нейтральный фон, один оранжевый акцент, 3D-сцены с рабочими документами, планом и коробками с кодами.">
 <meta name="description" content="Находим, где компания теряет время и деньги, и автоматизируем это. Посмотрите четыре кейса и найдите похожую задачу.">
 <meta property="og:title" content="Автоматизируем то, что компания делает руками">
 <meta property="og:description" content="Автоматизация бизнеса. Посмотрите кейсы и найдите похожую задачу.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Заведём">
+<meta property="og:site_name" content="Стык">
 <meta property="og:url" content="https://dburlaku.github.io/zavedem/">
 <meta property="og:image" content="https://dburlaku.github.io/zavedem/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1f20'/%3E%3Cpath fill='%23fff' d='M14 14h22v8H22v7h12v8H22v7h14v8H14z'/%3E%3Crect x='42' y='42' width='10' height='10' fill='%23ef4a1d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1f20'/%3E%3Cpath fill='%23fff' d='M14 14h24v8H22v20h14v8H14z'/%3E%3Crect x='42' y='42' width='10' height='10' fill='%23ef4a1d'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#content">К содержанию</a>
 <header>
-  <a class="logo" href="#home" aria-label="Заведём, на главную">Заведём</a>
+  <a class="logo" href="#home" aria-label="Стык, на главную">Стык</a>
   <nav aria-label="Основное меню"><a href="#cases">Кейсы</a><a href="#how">Как работаем</a><a href="#price">Цены</a></nav>
   <a class="btn" href="https://t.me/Dburlaku" target="_blank" rel="noopener">Телеграм</a>
 </header>
@@ -167,7 +167,7 @@
   <div><label class="ta" for="task">Ваша задача
       <textarea id="task" rows="3" placeholder="Например: каждое утро переносим заказы из почты в таблицу"></textarea></label><a class="btn hot" id="tg" href="https://t.me/Dburlaku" target="_blank" rel="noopener">Написать в Телеграм</a><p class="handle">Или найдите нас по имени <a href="https://t.me/Dburlaku" target="_blank" rel="noopener">@Dburlaku</a></p></div>
 </section>
-<footer><a class="logo" href="#home">Заведём</a><p>Цены ориентировочные, точную назовём до начала работы.</p></footer>
+<footer><a class="logo" href="#home">Стык</a><p>Цены ориентировочные, точную назовём до начала работы.</p></footer>
 
 <script src="app.js?v=3"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id!=='scrub')was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
