@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1f20'/%3E%3Cpath fill='%23fff' d='M13 14h9v36h-9zM28 14h9v36h-9z'/%3E%3Cpath fill='%23ef4a1d' d='M43 14h9v36h-9z'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#1a1c1e">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body class="home">
 <a class="skip" href="#content">К содержанию</a>
@@ -29,7 +29,7 @@
 <div class="view" id="home">
   <section class="calm" id="top"><div class="pin2">
     <canvas aria-hidden="true"></canvas>
-    <div class="copy"><div class="st"><div class=on><h1>Сейчас всё держится на людях</h1><p>Автоматизируем ручную работу. Но сначала разберёмся, как всё устроено у вас: кто сверяет план, сырьё и смены.</p></div><div><h2 class=h>Сначала смотрим</h2><p>Проходим путь заказа вместе с плановиком, складом и мастером смены. О программах пока не говорим.</p></div><div><h2 class=h>Потом считаем</h2><p>Простои, списания и переделки переводим в рубли. Если не окупится, так и скажем.</p></div><div><h2 class=h>И только тогда автоматизируем</h2><p>Третья смена берёт на себя сверки и пересчёты. Работает круглые сутки, решения остаются за людьми.</p></div></div>
+    <div class="copy"><div class="st"><div class=on><h1>Найдём, где теряются время и деньги</h1><p>Посчитаем потери в рублях и автоматизируем то, что окупится. Начнём с того, как всё устроено у вас.</p></div><div><h2 class=h>Сначала смотрим</h2><p>Проходим путь заказа вместе с плановиком, складом и мастером смены. О программах пока не говорим.</p></div><div><h2 class=h>Потом считаем</h2><p>Простои, списания и переделки переводим в рубли. Если не окупится, так и скажем.</p></div><div><h2 class=h>И только тогда автоматизируем</h2><p>Третья смена берёт на себя сверки и пересчёты. Работает круглые сутки, решения остаются за людьми.</p></div></div>
       <div class="acts"><a class="btn hot" href="#contacts" data-call>Запланировать звонок</a></div></div>
     <ol class="steps2" aria-label="Как мы работаем"><li><a href="#top">Смотрим</a></li><li><a href="#top">Считаем</a></li><li><a href="#top">Автоматизируем</a></li></ol>
   </div></section>
@@ -203,7 +203,7 @@
   <div class="fend"><span id="year">© Третья смена</span><span>Точную цену внедрения назовём до начала работы</span></div>
 </footer>
 
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id!=='scrub')was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
