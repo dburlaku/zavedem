@@ -3,28 +3,60 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,N=36,pad=n=>String(n).padStart(2,'0');
 const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
 
-/* Кадры 3D-сцены: первый сразу, остальные следом; пока кадр не загружен, показываем ближайший готовый */
-const film=(name,cv)=>{
-  const im=[],g=cv.getContext('2d');let last=-1,want=0;
-  const draw=f=>{want=f;let k=f;while(k>0&&!im[k]?.ok)k--;if(!im[k]?.ok||k===last)return;last=k;g.clearRect(0,0,cv.width,cv.height);g.drawImage(im[k],0,0,cv.width,cv.height)};
-  const load=i=>new Promise(r=>{const a=im[i]=new Image();a.onload=()=>{a.ok=1;draw(want);r()};a.onerror=r;a.src=`img/${name}/${pad(i)}.webp`});
-  let all;return{draw,first:()=>im[0]||load(0),rest:()=>all||=(async()=>{const q=[...Array(N-1)].map((_,i)=>i+1);await Promise.all([1,2,3,4].map(async()=>{while(q.length)await load(q.shift())}))})()};
-};
-
-/* Первый экран: прокрутка или ползунок ведёт стол через целые сутки */
+/* Первый экран: картинка это наш знак, три полосы. Сложены из дел, которые делает компания.
+   0 сейчас, две смены вперекос, третьей нет · 1 смотрим, путь одного заказа · 2 считаем, потери вынуты в третью полосу · 3 потери стали работой программ, ночь */
 {
-  const s=$('#top'),cv=$('canvas',s),r=$('#scrub'),clock=$('#clock'),say=$('#say'),f=film('day',cv);
-  const lines=[[0,'День начался, почта и\u00a0чаты уже полны'],[.1,'Заказы попадают в\u00a0учёт, как только приходят'],[.38,'Люди ушли домой, работа продолжается'],[.6,'Пришёл новый заказ, план пересчитан'],[.86,'Всё на\u00a0местах, можно брать новое']];
-  const show=k=>{const t=k/(N-1),m=Math.round(t*144)*10+540,h=Math.floor(m/60)%24;f.draw(k);r.value=k;
-    clock.textContent=r.ariaValueText=pad(h)+':'+pad(m%60);const l=lines.findLast(x=>t>=x[0])[1];if(say.textContent!==l)say.textContent=l};
-  if(!calm)s.classList.add('live');
-  Promise.resolve(f.first()).then(f.rest);
-  r.oninput=()=>show(+r.value);
-  const wide=matchMedia('(min-width:1001px) and (min-height:620px)');let k0=0;
-  const pin=()=>{if(calm||s.closest('[hidden]'))return;const b=s.getBoundingClientRect(),H=innerHeight,c=cv.getBoundingClientRect();if(b.bottom<0)return;
-    const p=wide.matches?-(b.top-64)/(b.height-H+64)*1.15-.03:(H*.5-c.top)/(H*.45);
-    const k=Math.round(Math.max(0,Math.min(1,p))*(N-1));if(k!==k0){k0=k;show(k)}};
-  show(0);addEventListener('scroll',pin,{passive:true});
+  const s=$('#top'),pin=$('.pin2',s),cv=$('canvas',s),g=cv.getContext('2d'),st=$$('.st>*',s),nav=$$('.steps2 a',s),N=16;
+  const PATH=[[0,1,'заявка'],[1,4,'сырьё'],[0,7,'план'],[1,10,'смена'],[0,13,'отгрузка']];
+  const LOST=[[0,2,'простой','сверка'],[1,2,'переплата','остатки'],[0,5,'списание','заявки'],[1,6,'ожидание','закупка'],[0,9,'переделка','план'],[1,8,'поиск','смены'],[0,12,'звонки','отгрузка'],[1,13,'перенос','отчёты']];
+  let seed=29;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const B=[];for(let c=0;c<2;c++)for(let n=0;n<N;n++){const l=LOST.findIndex(q=>q[0]===c&&q[1]===n);B.push({c,n,l,dx:(rnd()-.5)*.95,a:(rnd()-.5)*.2,len:.72+rnd()*.5,ink:(z=>(c?[136,141,141]:[34,36,37]).map(v=>v+z))((rnd()-.5)*(c?62:26)),ph:rnd()*6})}
+  B.sort((a,b)=>(a.l>=0)-(b.l>=0));
+  let W,H,X,Y,bw,gap,sh,slim,cur=-1,raf=0,pos=calm?0:-1;
+  const E=x=>{x=Math.max(0,Math.min(1,x));return x*x*x*(x*(6*x-15)+10)},mix=(a,b,t)=>a+(b-a)*t,mx3=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t)),rgb=a=>`rgb(${a.map(Math.round)})`;
+  const DAY=[236,235,230],EVE=[227,220,208],NIGHT=[24,26,28],HOT=[239,74,29],PALE=[236,235,230],GREY=[150,155,155];
+  const size=()=>{const q=Math.min(2,devicePixelRatio||1);W=pin.clientWidth;H=pin.clientHeight;slim=W<=1000;cv.width=W*q;cv.height=H*q;g.setTransform(q,0,0,q,0,0);
+    let w,top,bot;if(slim){const c=$('.copy',s);top=c.offsetTop+c.offsetHeight+30;bot=H-66;w=Math.min(W*.91,620);X=(W-w)/2}else{top=Math.max(26,H*.07);bot=H-Math.max(26,H*.07);w=Math.min(W*.42,760);X=W-w-Math.max(30,W*.045)}
+    Y=top;sh=(bot-top)/N;bw=w*.27;gap=w*.095};
+  const target=()=>{const b=s.getBoundingClientRect();return Math.max(0,Math.min(3,(64-b.top)/(b.height-pin.offsetHeight)*3))};
+  const colX=c=>X+c*(bw+gap);
+  const slab=(x,y,l,h,a,c)=>{g.save();g.translate(x+l/2,y+h/2);g.rotate(a);g.fillStyle=c;g.fillRect(-l/2,-h/2,l,h);g.restore()};
+  const frame=n=>{raf=0;const to=target();if(pos<0)pos=to;pos+=(to-pos)*(calm?1:.12);if(Math.abs(to-pos)<.001)pos=to;
+    const i=Math.min(3,Math.round(pos));if(i!==cur){cur=i;st.forEach((e,j)=>{e.classList.toggle('on',j===i);e.ariaHidden=String(j!==i)});nav.forEach((e,j)=>j===i-1?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current'));document.body.classList.toggle('night',i===3)}
+    const p=j=>E((pos-j-.1)/.8),a=p(0),b=p(1),c=p(2),dark=E((pos-2.3)/.4),bg=mx3(mx3(DAY,EVE,b),NIGHT,dark),sky=rgb(bg);
+    document.documentElement.style.setProperty('--sky',sky);g.globalAlpha=1;g.fillStyle=sky;g.fillRect(0,0,W,H);
+    const see=a*(1-b),fs=slim?Math.min(15,Math.max(12,bw*.125)):Math.min(20,bw*.125);g.textBaseline='middle';
+    /* место третьей смены пустует */
+    const hole=1-E(b*1.4);if(hole>.01){g.globalAlpha=hole*.5;g.strokeStyle='#8d918f';g.lineWidth=1.5;g.setLineDash([5,7]);g.strokeRect(colX(2),Y,bw,sh*N);g.setLineDash([])}
+    g.globalAlpha=1;
+    const spot={};
+    for(const q of B){const k=1-a*.8-b*.2,wob=calm?0:Math.sin(n/1500+q.ph)*k*3;
+      let x=colX(q.c)+q.dx*bw*k*(slim?.5:.75)+wob,y=Y+q.n*sh,l=mix(bw,bw*q.len,k),h=sh-mix(3,0,c),r=q.a*k,col=mx3(q.ink,q.c?GREY:PALE,dark);
+      const on=PATH.findIndex(z=>z[0]===q.c&&z[1]===q.n);
+      if(on<0&&q.l<0)col=mx3(col,bg,see*.62);
+      if(on>=0){col=mx3(col,HOT,see*E(a*3-on*.35));spot[on]=[x,y+h/2,l]}
+      if(q.l<0){/* в конце полосы смыкаются без дыр */
+        const up=B.some(z=>z.c===q.c&&z.n===q.n+1&&z.l>=0);if(up)h+=sh*c;slab(x,y,l,h+(c>.98?.6:0),r,rgb(col));continue}
+      const o=q.l,m=E(b*1.7-o*.1),ty=Y+(N-1-o)*sh,fy=Y+(7-o)*sh*2,fly=Math.sin(m*Math.PI);
+      x=mix(x,colX(2),m);y=mix(mix(y,ty,m),fy,c);l=mix(l,bw,m);h=mix(h,sh*2-3,c);
+      col=mx3(mx3(col,bg,see*.62),HOT,E(b*2.4-o*.08));
+      if(c>.9&&!calm){const t=(n/900+o)%8;col=mx3(col,[255,150,96],(c-.9)*10*Math.max(0,1-Math.abs(t-1))*.7)}
+      slab(x,y,l,h,r*(1-m)+fly*(o%2?.1:-.1),rgb(col));
+      g.fillStyle='#1b1d1e';g.font=`550 ${fs}px Golos,Arial,sans-serif`;const was=E((m-.8)*5)*(1-E(c*3)),now=E((c-.6)*2.5),tx=x+Math.max(8,bw*.08);
+      if(was>.01){g.globalAlpha=was;g.fillText(LOST[o][2],tx,y+h/2+1)}
+      if(now>.01){g.globalAlpha=now;g.fillText(LOST[o][3],tx,y+h/2+1)}
+      g.globalAlpha=1}
+    /* путь одного заказа, подписи в пустой третьей полосе */
+    if(see>.01){g.strokeStyle=rgb(HOT);g.lineWidth=slim?2:2.5;const u=a*5.4;
+      PATH.forEach((z,j)=>{const q=spot[j];if(j){const o=spot[j-1],w=Math.max(0,Math.min(1,u-j+.5)),x1=z[0]?o[0]+o[2]:o[0],x2=z[0]?q[0]:q[0]+q[2];g.globalAlpha=see;if(w>0){g.beginPath();g.moveTo(x1,o[1]);g.lineTo(mix(x1,x2,w),mix(o[1],q[1],w));g.stroke()}}
+        g.globalAlpha=see*E(u-j)*(1-E(b*3));g.fillStyle='#1d1f20';g.font=`550 ${fs*1.12}px Golos,Arial,sans-serif`;g.fillText(z[2],colX(2)+Math.max(8,bw*.1),q[1]+1)})}
+    g.globalAlpha=1;if(pos!==to||(!calm&&(a<.99||c>.9)))go()};
+  const go=()=>{if(!raf&&!document.hidden&&!s.closest('[hidden]')&&s.getBoundingClientRect().bottom>0)raf=requestAnimationFrame(frame)};
+  nav.forEach((e,i)=>e.onclick=v=>{v.preventDefault();v.stopPropagation();const b=s.getBoundingClientRect();scrollTo({top:scrollY+b.top-64+(b.height-pin.offsetHeight)*(i+1)/3+(i<2?1:-1),behavior:calm?'auto':'smooth'})});
+  new ResizeObserver(()=>{size();go()}).observe(pin);/* ниже первого экрана шапка остаётся ночной, даже если к разделу перешли по ссылке */
+  const past=()=>{if(s.closest('[hidden]')||s.getBoundingClientRect().bottom>64)return go();if(cur!==-1||!document.body.classList.contains('night')){cur=-1;document.body.classList.add('night');document.documentElement.style.setProperty('--sky',rgb(NIGHT))}};
+  addEventListener('scroll',past,{passive:true});addEventListener('hashchange',()=>setTimeout(past));document.addEventListener('visibilitychange',go);
+  document.fonts?.ready.then(()=>{size();go()});
 }
 
 /* Калькуляторы */
@@ -63,3 +95,6 @@ const route=e=>{const id=location.hash.slice(1)||'home',el=document.getElementBy
   if(back&&places[now]!=null)scrollTo(0,places[now]);else if(el===v)scrollTo(0,0);else el.scrollIntoView()};
 addEventListener('hashchange',route);route();
 }
+
+/* Листы «Как мы работаем»: содержимое проявляется, когда лист выехал */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const l=document.querySelector('.sheets'),o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.35});l.classList.add('anim');[...l.children].forEach(x=>o.observe(x))}

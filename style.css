@@ -87,3 +87,46 @@ footer nav{display:flex;flex-direction:column;gap:0;margin:0}footer nav b{font-w
 @media(min-width:1500px){.pin canvas{--l:max(0px,var(--w) - var(--g));left:var(--l);width:calc(100% - var(--l));object-position:100% 50%;mask:linear-gradient(90deg,#0000,#000 30%)}}
 .logo::before{flex:none}
 @media(min-width:1001px) and (max-width:1200px){.pin .copy{width:29vw}.hero .lead{font-size:17px}}
+
+/* Первый экран и «Как мы работаем» */
+.gain{color:#b8330c;font-weight:550}.chead .gain{color:#ff7a54}
+.home header{background:var(--sky,#ecebe6);color:var(--ink)}
+.calm{padding:0;height:calc(100svh - 64px + 3*78vh);background:#ecebe6;color:var(--ink)}
+.calm .pin2{position:sticky;top:64px;height:calc(100svh - 64px);min-height:540px;overflow:hidden;isolation:isolate}
+.calm canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.calm .copy{position:absolute;left:max(var(--g),var(--w));top:50%;transform:translateY(-54%);width:min(37vw,540px)}
+.calm .st{display:grid}.calm .st>*{grid-area:1/1;opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}.calm .st>.on{opacity:1;transform:none;visibility:visible;transition:opacity .5s .18s,transform .5s .18s}
+.calm h1,.calm .h{font-size:clamp(40px,4.9vw,80px);line-height:1.02;letter-spacing:-.04em;margin:0 0 clamp(18px,3vh,30px)}
+.calm .st p{font-size:19px;line-height:1.5;color:#4b4f50;max-width:31ch;margin:0}.calm .acts{margin-top:clamp(24px,4.4vh,44px)}
+.calm .steps2{position:absolute;left:max(var(--g),var(--w));bottom:26px;display:flex;gap:30px;margin:0;padding:0;list-style:none}
+.calm .steps2 a{display:block;padding:11px 0;font-size:15.5px;color:#676b6b;text-decoration:none}.calm .steps2 a:hover{color:var(--ink)}.calm .steps2 a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--hot)}
+@media(max-width:1000px){.calm .copy{top:clamp(26px,5vh,60px);transform:none;width:auto;right:var(--g)}.calm h1,.calm .h{font-size:clamp(35px,8.4vw,66px);margin-bottom:14px}.calm .st p{font-size:17.5px;max-width:34ch}.calm .acts{margin-top:20px}.calm .steps2{gap:22px;bottom:12px}}
+@media(max-width:480px){.calm .acts .btn{flex:0 0 auto}}
+@media(prefers-reduced-motion:reduce){.calm *{transition:none!important}}
+.home header,.calm{transition:color .3s}.night.home header,.night .calm{color:#ecebe6}.night .calm .st p{color:#b9bcba}
+.night .calm .steps2 a{color:#a3a7a6}.night .calm .steps2 a:hover,.night .calm .steps2 a[aria-current]{color:#fff}
+.meta .gain{font-variant-numeric:tabular-nums}.chead .basis{color:#a9afb1;font-size:16px;max-width:52ch;margin:-8px 0 26px}
+/* Как мы работаем: четыре листа ложатся стопкой, от каждого остаётся видна шапка */
+.how{background:var(--ink);color:#f3f3f0}.how h2{max-width:16ch}
+.sheets{--s:68px;list-style:none;margin:0;padding:0}
+.sheets>li{background:#f1f0eb;color:var(--ink);padding:0 clamp(18px,3vw,44px) clamp(24px,3vw,40px);margin-bottom:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:var(--s) 1fr;gap:0 clamp(28px,5vw,80px);align-items:center;border-radius:4px}
+.sheets>li:nth-child(2){background:#c6c9c5}.sheets>li:nth-child(3){background:var(--hot)}.sheets>li:last-child{margin-bottom:0}
+.sheets h3{font-size:clamp(23px,2.1vw,30px);margin:0}.sheets .get{margin:0;font-weight:550;font-size:17px;text-align:right}
+.sheets .say{font-size:clamp(20px,1.9vw,27px);line-height:1.4;max-width:24em;margin:0}.sheets .say+.say{font-size:17px;margin-top:18px}
+.vis{margin:0}.vis figcaption{font-size:15px;margin-top:16px;color:#4b4f50}
+.vis dl,.vis ul{margin:0;padding:0;list-style:none}
+.path>div{display:grid;grid-template-columns:8.5em 1fr;gap:16px;align-items:center;padding:9px 0;font-size:17px}.path dd{margin:0;display:flex;height:30px}.path i{display:block;background:var(--ink);width:calc(var(--a)*1.5)}.path i+i{width:calc(var(--b)*1.5);background:repeating-linear-gradient(135deg,var(--hot) 0 3px,#0000 3px 9px)}
+.key{display:inline-block;width:22px;height:12px;margin:0 7px 0 0;background:var(--ink)}.key+.key,.key.w{background:repeating-linear-gradient(135deg,var(--hot) 0 3px,#0000 3px 8px);margin-left:18px}
+.bill>div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #8b8e8d;font-size:18px}.bill dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}.bill .all{border:0;align-items:baseline;padding-top:20px}.bill .all dd{font:550 clamp(34px,4.2vw,60px)/1 Geo,Golos,Arial,sans-serif;letter-spacing:-.03em}
+.night-log{background:var(--night);color:#f3f3f0;border-radius:3px;padding:clamp(16px,2.2vw,32px)!important}.night-log li{display:grid;grid-template-columns:4.4em 1fr;padding:12px 0;font-size:clamp(17px,1.4vw,20px)}.night-log time{color:#ff7a54;font-variant-numeric:tabular-nums}
+.sheets>li:nth-child(3) figcaption{color:var(--ink)}
+.kept li{position:relative;padding:13px 0 13px 40px;font-size:clamp(19px,1.6vw,23px);border-bottom:1px solid #b9bab5}.kept li:last-child{border:0}.kept li::before{content:"";position:absolute;left:4px;top:50%;width:17px;height:9px;border:solid var(--hot);border-width:0 0 3px 3px;transform:translateY(-75%) rotate(-45deg)}
+.anim>li:not(.in) :is(.path i,.bill div,.night-log li,.kept li){opacity:0}.anim .path i{transform-origin:0 0}.anim>li:not(.in) .path i{transform:scaleX(0)}
+.anim :is(.path i,.bill div,.night-log li,.kept li){transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n,0)*.16s + .15s)}.anim .path i+i{transition-delay:calc(var(--n,0)*.16s + .5s)}
+:is(.path,.bill,.night-log,.kept)>:nth-child(2){--n:1}:is(.path,.bill,.night-log,.kept)>:nth-child(3){--n:2}:is(.path,.bill,.night-log,.kept)>:nth-child(4){--n:3}:is(.path,.bill,.night-log,.kept)>:nth-child(5){--n:4}
+@media(max-width:760px){.sheets{--s:54px}.sheets>li{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--s) auto 1fr;gap:0;align-items:start}.sheets>li>div,.vis{grid-column:1/-1}.sheets>li>h3,.sheets>li>.get{grid-row:1;grid-column:1;align-self:center}.sheets h3{font-size:20px}.sheets .get{font-size:15px;justify-self:end}.sheets .say{font-size:18px;margin-top:6px}.sheets .say+.say{font-size:16px;margin-top:10px}.vis{margin-top:20px}.path>div{grid-template-columns:7.2em 1fr;font-size:16px;padding:6px 0}.path dd{height:24px}.bill>div{font-size:16px;padding:9px 0}.night-log li,.kept li{padding-top:8px;padding-bottom:8px}}
+@media(min-height:680px){.sheets>li{position:sticky;top:calc(64px + var(--i)*var(--s));min-height:calc(100svh - 64px - 3*var(--s) - 28px);max-height:none}}
+@media(min-height:680px) and (min-width:761px){.sheets>li{min-height:min(620px,calc(100svh - 64px - 3*var(--s) - 28px))}}
+@media(max-width:379px){.sheets h3{font-size:18px}.sheets .get{font-size:14px}}
+/* На страницах кейсов шапка тёмная, как их первый экран */
+.home:has(#home[hidden]) header{background:var(--night);color:#f3f3f0}
