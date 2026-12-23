@@ -64,8 +64,7 @@ const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
 /* Калькуляторы */
 const num=id=>Math.max(0,parseFloat($('#'+id).value.replace(/\s/g,'').replace(',','.'))||0);
 const small=()=>{const h=num('c-p')*num('c-h')*52/12;$('#c-out').innerHTML=`<strong>${nf.format(h*num('c-r'))}\u00a0₽</strong>уходит в\u00a0месяц, это ${nf.format(h)}\u00a0ч.<br>За\u00a0год ${nf.format(h*12*num('c-r'))}\u00a0₽`};
-const med=()=>{const a=[['Списания',num('m-w')],['Срочные закупки',num('m-u')],['Простои',num('m-h')*num('m-c')]],s=a.reduce((x,y)=>x+y[1],0),m=Math.max(...a.map(x=>x[1]),1);
-  $('#m-out').innerHTML=`Теряете в месяц<strong>${nf.format(s)} ₽</strong>${a.map(([n,v])=>`<div class="bar${v===m?' top':''}"><span>${n}</span><b>${nf.format(v)} ₽</b><i style="width:${v/m*100}%"></i></div>`).join('')}`};
+const med=()=>{const v=num('m-w')+num('m-u')+num('m-h')*num('m-c');$('#m-out').innerHTML=`<strong>${nf.format(v)}\u00a0₽</strong>теряете в\u00a0месяц.<br>За\u00a0год ${nf.format(v*12)}\u00a0₽`};
 for(const i of['c-p','c-h','c-r'])$('#'+i).addEventListener('input',small);
 for(const i of['m-w','m-u','m-h','m-c'])$('#'+i).addEventListener('input',med);
 for(const i of['c-r','m-w','m-u','m-c'])$('#'+i).addEventListener('change',e=>{e.target.value=nf.format(num(i))});
@@ -89,9 +88,9 @@ small();med();
   area.addEventListener('pointermove',e=>drag&&paint(e));
   for(const t of['pointerup','pointercancel','lostpointercapture'])area.addEventListener(t,()=>{drag=false;box.classList.remove('drag')});
   area.addEventListener('click',e=>{if(e.pointerType!=='mouse'&&!e.target.closest('.grab'))paint(e)});
-  const LIM={'c-p':[1,99],'c-h':[1,40],'c-r':[50,99950]},btns=$$('.st3 button');
+  const LIM={'c-p':[1,99],'c-h':[1,40],'c-r':[50,99950]},btns=$$('#week ~ .set button');
   const word=(n,a,b,c)=>n%1?b:n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
-  const sync=()=>{if(!drag)R=rows(num('c-p'));const q=num('c-p'),t=num('c-h');$('#l-p').textContent=word(q,'сотрудник','сотрудника','сотрудников');$('#l-h').textContent=word(t,'час','часа','часов')+' в\u00a0неделю у\u00a0каждого';
+  const sync=()=>{if(!drag)R=rows(num('c-p'));const q=num('c-p'),t=num('c-h');$('#l-p').textContent=word(q,'рабочее место','рабочих места','рабочих мест');$('#l-h').textContent=word(t,'час','часа','часов')+' в\u00a0неделю на\u00a0каждом';
     for(const i of['c-p','c-h','c-r']){const e=$('#'+i);e.style.setProperty('--c',Math.max(1,e.value.length))}
     btns.forEach(b=>{const v=num(b.dataset.for),[a,z]=LIM[b.dataset.for];b.disabled=+b.dataset.by<0?v<=a:v>=z});go()};
   btns.forEach(b=>b.onclick=()=>{const e=$('#'+b.dataset.for),[a,z]=LIM[b.dataset.for],v=Math.max(a,Math.min(z,num(e.id)+ +b.dataset.by));box.classList.add('used');set(e,e.id==='c-r'?nf.format(v):v)});
@@ -100,6 +99,91 @@ small();med();
   new ResizeObserver(()=>{const q=Math.min(2,devicePixelRatio||1);W=area.clientWidth;HH=area.clientHeight;if(!W)return;$('.days',box).style.gap=gapD()+'px';cv.width=W*q;cv.height=HH*q;g.setTransform(q,0,0,q,0,0);draw();go()}).observe(area);
   new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){shown=true;o.disconnect();go()}},{threshold:.4}).observe(area);
   sync();
+}
+
+/* Потери за месяц: длина каждой полосы это рубли, масштаб общий. Полосу тянут за край */
+{
+  const box=$('#loss'),C=40,ids=['m-w','m-u','m-h','m-c'],LIM={'m-w':[0,99999999],'m-u':[0,99999999],'m-h':[0,720],'m-c':[1000,9999999]};
+  const rub=i=>i==='m-h'?num('m-h')*num('m-c'):num(i);
+  let U=25000,active=null,shown=calm,raf=0;
+  const R=$$('.row',box).map(e=>({e,id:e.dataset.row,a:$('.cells',e),g:$('canvas',e).getContext('2d'),k:$('.grab',e),v:0}));
+  const unit=()=>{const m=Math.max(...R.map(r=>rub(r.id)));let u=25000,i=0;while(m>u*C)u*=[2,2.5,2][i++%3];return u};
+  const draw=r=>{const {g,W,H}=r;if(!W)return;const c=W/C,s=W<600?1:3,n=r.v/U;g.clearRect(0,0,W,H);for(let k=0;k<C;k++){g.fillStyle='#d3d6d1';g.fillRect(k*c,0,c-s,H);const f=Math.max(0,Math.min(1,n-k));if(f){g.fillStyle='#ef4a1d';g.fillRect(k*c,0,(c-s)*f,H)}}
+    const x=Math.min(W,n*c);r.k.style.transform=`translate(${x}px,${H/2}px)`;const b=$('b',r.k);if(b)b.style.cssText=x>W-150?'left:auto;right:46px':''};
+  const step=()=>{raf=0;let more=false;for(const r of R){const t=shown?rub(r.id):0,e=calm||active===r?1:.2;r.v+=(t-r.v)*e;if(Math.abs(t-r.v)<U*.01)r.v=t;else more=true;draw(r)}if(more)go()},go=()=>{if(!raf)raf=requestAnimationFrame(step)};
+  const set=(i,v)=>{const e=$('#'+i),[a,z]=LIM[i];v=Math.max(a,Math.min(z,v));e.value=e.type==='text'?nf.format(v):v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+  const paint=(r,x)=>{box.classList.add('used');const b=r.a.getBoundingClientRect(),v=Math.max(0,Math.min(1,(x-b.left)/b.width))*C*U;r.id==='m-h'?set('m-h',Math.round(v/Math.max(1,num('m-c')))):set(r.id,Math.round(v/(U/5))*(U/5))};
+  for(const r of R){
+    r.a.addEventListener('pointerdown',e=>{if(e.button||(e.pointerType!=='mouse'&&!e.target.closest('.grab')))return;if(e.pointerType==='mouse')e.preventDefault();active=r;r.a.classList.add('drag');r.a.setPointerCapture(e.pointerId);if(!e.target.closest('.grab'))paint(r,e.clientX)});
+    r.a.addEventListener('pointermove',e=>active===r&&paint(r,e.clientX));
+    for(const t of['pointerup','pointercancel','lostpointercapture'])r.a.addEventListener(t,()=>{if(active===r){active=null;r.a.classList.remove('drag');sync()}});
+    r.a.addEventListener('click',e=>{if(e.pointerType!=='mouse'&&!e.target.closest('.grab'))paint(r,e.clientX)});
+    new ResizeObserver(()=>{const q=Math.min(2,devicePixelRatio||1),c=r.g.canvas;r.W=r.a.clientWidth;r.H=r.a.clientHeight;if(!r.W)return;c.width=r.W*q;c.height=r.H*q;r.g.setTransform(q,0,0,q,0,0);draw(r);go()}).observe(r.a)}
+  const btns=$$('.st3 button',box);
+  const sync=()=>{if(!active)U=unit();$('#l-unit').textContent=`Клетка это ${nf.format(U)}\u00a0₽`;const h=num('m-h');$('#l-hh').textContent=h%1?'часа':h%10===1&&h%100!==11?'час':h%10>1&&h%10<5&&(h%100<10||h%100>20)?'часа':'часов';
+    for(const i of ids){const e=$('#'+i);e.style.setProperty('--c',Math.max(1,e.value.length))}
+    btns.forEach(b=>{const v=num(b.dataset.for),[a,z]=LIM[b.dataset.for];b.disabled=+b.dataset.by<0?v<=a:v>=z});go()};
+  btns.forEach(b=>b.onclick=()=>{box.classList.add('used');set(b.dataset.for,num(b.dataset.for)+ +b.dataset.by)});
+  for(const i of ids){$('#'+i).addEventListener('input',sync);$('#'+i).addEventListener('change',sync)}
+  new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){shown=true;o.disconnect();go()}},{threshold:.3}).observe(box);
+  sync();
+}
+
+/* Один источник: в первом режиме новую цифру видит только тот, кто принял заказ, во втором все сразу */
+{
+  const box=$('#source'),ol=$('.places',box),sp=n=>nf.format(n),pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+  const P=[['Продажи','Менеджер',q=>sp(q)+' шт','обещал клиенту'],['Производство','Плановик',q=>sp(q)+' шт','поставил в план'],['Производство','Мастер смены',q=>Math.ceil(q/400)+' '+pl(Math.ceil(q/400),'смена','смены','смен'),'занял линию'],['Склад','Кладовщик',q=>sp(q*.5)+' кг','готовит сырья'],['Маркетинг','Маркетолог',q=>sp(4000-q)+' шт','остаётся под акцию']];
+  ol.innerHTML=P.map((p,i)=>`<li style="--i:${i}"><small>${p[0]}</small><b>${p[1]}</b><strong></strong><span>${p[3]}</span></li>`).join('');
+  const li=[...ol.children];let q=1200,one=false,seen=P.map(()=>1200),moved=false,t=0;
+  const show=()=>{$('#q').textContent=sp(q);if(one)seen=seen.map(()=>q);else seen[0]=q;
+    let old=0;li.forEach((e,i)=>{const same=P[i][2](seen[i])===P[i][2](q);if(!same)old++;e.classList.toggle('old',!same);e.classList.toggle('new',moved&&seen[i]===q&&(one||i===0));$('strong',e).textContent=P[i][2](seen[i])});
+    $('#say').textContent=!moved?'Пока заказ не меняли, цифры сходятся у\u00a0всех.':one?'Заказ поправили один раз, и\u00a0каждое рабочее место пересчитало свою часть.':old?`${old} ${pl(old,'рабочее место работает','рабочих места работают','рабочих мест работают')} по\u00a0старой цифре. Узнают из\u00a0звонка, из\u00a0чата или на\u00a0отгрузке.`:'Заказ вернули как был, цифры снова сошлись.';
+    $$('[data-q]',box).forEach(b=>b.disabled=+b.dataset.q<0?q<=400:q>=3600)};
+  $$('[data-q]',box).forEach(b=>b.onclick=()=>{clearTimeout(t);moved=true;q+=+b.dataset.q;show()});
+  const M=$$('[data-m]',box);M.forEach(b=>b.onclick=()=>{clearTimeout(t);const was=one;one=b.dataset.m==='1';M.forEach(x=>x.ariaPressed=String(x===b));if(was&&!one)seen=P.map(()=>1200);if(!moved||q===1200){moved=true;if(q===1200)q=1500}show()});
+  show();new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();if(!moved)t=setTimeout(()=>{moved=true;q=1500;show()},calm?0:900)}},{threshold:.6}).observe(ol);
+}
+/* Разбор рабочего места: четыре вопроса */
+{
+  const Q=['Что приходит','Что здесь решают','Что уходит дальше','Где обычно рвётся'],D={
+    'Менеджер':['Заявка клиента, остатки, сроки','Что и\u00a0когда можно обещать','Заказ в\u00a0общий план','Срок обещают, не\u00a0видя загрузки линий'],
+    'Плановик':['Заказы, остатки, мощность линий','Что и\u00a0на\u00a0какой линии выпускать','План смены и\u00a0потребность в\u00a0сырье','Заказ изменился, план пересчитывают вручную'],
+    'Мастер смены':['План, сырьё, состав смены','Как расставить работу и\u00a0что делать при остановке','Факт выпуска и\u00a0причины простоя','О\u00a0простое узнают на\u00a0следующий день'],
+    'Кладовщик':['Приход, заявка на\u00a0сырьё, задание на\u00a0отгрузку','Какую партию взять первой','Остатки по\u00a0партиям','В\u00a0программе одно, на\u00a0полке другое'],
+    'Маркетолог':['Остатки, план выпуска, продажи','Что продвигать и\u00a0когда','Прогноз спроса','Акция уже идёт, а\u00a0товара под неё нет']};
+  const p=$('.pick'),a=$('.ans'),K=Object.keys(D);p.innerHTML=K.map(k=>`<button type="button">${k}</button>`).join('');
+  const go=n=>{[...p.children].forEach((b,i)=>b.ariaPressed=String(i===n));a.innerHTML=Q.map((q,i)=>`<div${i===3?' class="rip"':''}><dt>${q}</dt><dd>${D[K[n]][i]}</dd></div>`).join('')};
+  [...p.children].forEach((b,i)=>b.onclick=()=>go(i));go(2);
+}
+
+/* Хозяин цифры */
+{
+  const D={'Заказ':['Система заказов','Менеджер','План, склад, отгрузка, отчёт руководителя'],'Остаток':['Складской учёт','Кладовщик','Продажи, план, закупки, сайт'],'План выпуска':['Система планирования','Плановик','Мастер смены, склад, продажи'],'Факт выпуска':['Экран на линии','Мастер смены','План, склад, расчёт оплаты'],'Часы':['Заявка или задача','Исполнитель','Акт клиенту, отчёт, бухгалтерия']},K=Object.keys(D),p=$('.pick2'),a=$('.ans2');
+  p.innerHTML=K.map(k=>`<button type="button">${k}</button>`).join('');
+  const go=n=>{[...p.children].forEach((b,i)=>b.ariaPressed=String(i===n));a.innerHTML=['Где она главная','Кто меняет','Кто только читает'].map((q,i)=>`<div${i?'':' class="hub"'}><dt>${q}</dt><dd>${D[K[n]][i]}</dd></div>`).join('')};
+  [...p.children].forEach((b,i)=>b.onclick=()=>go(i));go(0);
+}
+/* Экран плана: заказ вырос, сырья не хватает, плановик выбирает вариант */
+{
+  const S=[
+    {say:'Всё сходится: линии заняты, сырья хватает на каждый день.',st:'Расхождений нет',go:'Увеличить заказ 118',b:{a:[0,2],b:[2,2],c:[0,2],d:[2,1.5]},raw:0,log:[['09:15','План на неделю согласован']]},
+    {say:'Заказ вырос, и план сразу пересчитался. Нехватка сырья видна в понедельник, хотя наступит она в среду.',st:'Не хватает сырья в среду',go:'Перенести заказ 122',b:{a:[0,3],b:[3,2],c:[0,2],d:[2,1.5]},raw:1,log:[['10:40','Клиент увеличил заказ 118, линия 1 занята на день дольше'],['10:40','В среду не хватает 120 кг. Можно перенести заказ 122 или докупить']]},
+    {say:'Плановик выбрал перенос. Склад, мастер и продажи увидели новый план одновременно.',st:'Расхождений нет',go:'Показать сначала',b:{a:[0,3],b:[3,2],c:[0,2],d:[3.5,1.5]},raw:2,log:[['10:40','Клиент увеличил заказ 118'],['10:42','Плановик перенёс заказ 122. Причина: сырьё в среду']]}];
+  let i=0;const box=$('#ps'),show=()=>{const s=S[i];$('#ps-say').textContent=s.say;$('#ps-st').textContent=s.st;$('#ps-go').textContent=s.go;
+    $$('em',box).forEach(e=>{const [x,l]=s.b[e.dataset.k];e.style.setProperty('--x',x);e.style.setProperty('--l',l);e.className=e.dataset.k==='a'&&i?'h':/[cd]/.test(e.dataset.k)?'g':''});
+    $$('.raw span',box).forEach((e,k)=>{const bad=s.raw===1&&k===2;e.className=bad?'bad':'';e.textContent=bad?'−120 кг':'хватает'});
+    $('#ps-log').innerHTML=s.log.map(([t,x])=>`<li><time>${t}</time>${x}</li>`).join('')};
+  $('#ps-go').onclick=()=>{i=(i+1)%3;show()};show();
+}
+/* Заявка: один и тот же статус у исполнителя, клиента и руководителя */
+{
+  const box=$('#ts'),el=$('#ts-in'),T=$$('.tabs button',box),C=['Новые','В работе','Готово'];let tab=0,s=0;
+  const card=(n,t)=>`<div class="tk"><small>${n}</small>${t}</div>`,rest=[[card('Заявка 218','Доступ сотруднику')],[card('Заявка 211','Отчёт за месяц')],[card('Заявка 203','Обновить справочник')]];
+  const V=[()=>`<div class="kan">${C.map((c,i)=>`<div><h3>${c}</h3>${i===s?`<div class="tk me"><small>Заявка 214</small>Не печатает касса${i===2?'<br>Записано 1,5 ч':''}<button type="button">${['Взять в работу','Закрыть, записать 1,5 ч','Вернуть в новые'][s]}</button></div>`:''}${rest[i].join('')}</div>`).join('')}</div>`,
+    ()=>`<div class="cli"><h3>Заявка 214. Не печатает касса</h3><ol>${['Приняли в 09:20','Мастер занимается','Готово, проверьте'].map((x,i)=>`<li${i<=s?' class="on"':''}>${x}</li>`).join('')}</ol></div>`,
+    ()=>{const a=12.5+(s===2?1.5:0),f=n=>String(n).replace('.',',');return `<table class="rep"><tr><th>Клиент</th><th>Заявок закрыто</th><th>Часов</th></tr><tr${s===2?' class="up"':''}><td>Магазин на углу</td><td>${s===2?9:8}</td><td>${f(a)}</td></tr><tr><td>Кафе у парка</td><td>5</td><td>7</td></tr><tr><td>Мастерская</td><td>11</td><td>18,5</td></tr><tr class="all"><td>За месяц</td><td>${s===2?25:24}</td><td>${f(a+25.5)}</td></tr></table>`}];
+  const show=()=>{T.forEach((b,i)=>b.ariaPressed=String(i===tab));el.innerHTML=V[tab]();const b=$('.me button',el);if(b)b.onclick=()=>{s=(s+1)%3;show();$('.me button',el)?.focus({preventScroll:true})}};
+  T.forEach((b,i)=>b.onclick=()=>{tab=i;show()});show();
 }
 
 /* Запись на звонок. CALL: адрес страницы записи (Google Календарь с Meet или другой сервис), она откроется в новом окне.
@@ -123,7 +207,7 @@ const route=e=>{const id=location.hash.slice(1)||'home',el=document.getElementBy
   const v=el.closest('.view'),turned=v?.hidden;if(v)views.forEach(x=>x.hidden=x!==v);
   const open=views.find(x=>!x.hidden),h=$('h1',open),inCase=open.id!=='home';
   document.title=inCase?h.textContent.replace(/\u00a0/g,' ')+' · '+title:title;
-  inCase?$('nav a').setAttribute('aria-current','true'):$('nav a').removeAttribute('aria-current');
+  $$('header nav a').forEach((x,i)=>i===(open.id.startsWith('approach')?0:/^(blog|post)/.test(open.id)?2:inCase?1:-1)?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));
   if(e&&turned&&el===v){h.tabIndex=-1;h.focus({preventScroll:true})}
   if(back&&places[now]!=null)scrollTo(0,places[now]);else if(el===v)scrollTo(0,0);else el.scrollIntoView()};
 addEventListener('hashchange',route);route();

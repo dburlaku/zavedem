@@ -17,22 +17,31 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1f20'/%3E%3Cpath fill='%23fff' d='M13 14h9v36h-9zM28 14h9v36h-9z'/%3E%3Cpath fill='%23ef4a1d' d='M43 14h9v36h-9z'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#1a1c1e">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body class="home">
 <a class="skip" href="#content">К содержанию</a>
 <header>
   <a class="logo" href="#home" aria-label="Третья смена, на главную">Третья смена</a>
-  <nav aria-label="Основное меню"><a href="#cases">Кейсы</a><a href="#how">Как работаем</a><a href="#price">Цены</a><a href="#contacts">Контакты</a></nav>
+  <nav aria-label="Основное меню"><a href="#approach">Подход</a><a href="#cases">Кейсы</a><a href="#blog">Статьи</a><a href="#price">Цены</a><a href="#contacts">Контакты</a></nav>
 </header>
 <main id="content">
 <div class="view" id="home">
   <section class="calm" id="top"><div class="pin2">
     <canvas aria-hidden="true"></canvas>
-    <div class="copy"><div class="st"><div class=on><h1>Найдём, где теряются время и деньги</h1><p>Посчитаем потери в рублях и автоматизируем то, что окупится. Начнём с того, как всё устроено у вас.</p></div><div><h2 class=h>Сначала смотрим</h2><p>Проходим путь заказа вместе с плановиком, складом и мастером смены. О программах пока не говорим.</p></div><div><h2 class=h>Потом считаем</h2><p>Простои, списания и переделки переводим в рубли. Если не окупится, так и скажем.</p></div><div><h2 class=h>И только тогда автоматизируем</h2><p>Третья смена берёт на себя сверки и пересчёты. Работает круглые сутки, решения остаются за людьми.</p></div></div>
+    <div class="copy"><div class="st"><div class=on><h1>Собираем отделы в один процесс</h1><p>Продажи, производство и маркетинг ведут свои цифры и сверяют их вручную. Разбираемся, как идёт работа, и связываем её.</p></div><div><h2 class=h>Сначала смотрим</h2><p>Проходим путь заказа вместе с плановиком, складом и мастером смены. О программах пока не говорим.</p></div><div><h2 class=h>Потом считаем</h2><p>Простои, списания и переделки переводим в рубли. Если не окупится, так и скажем.</p></div><div><h2 class=h>И только тогда автоматизируем</h2><p>Третья смена берёт на себя сверки и пересчёты. Работает круглые сутки, решения остаются за людьми.</p></div></div>
       <div class="acts"><a class="btn hot" href="#contacts" data-call>Запланировать звонок</a></div></div>
     <ol class="steps2" aria-label="Как мы работаем"><li><a href="#top">Смотрим</a></li><li><a href="#top">Считаем</a></li><li><a href="#top">Автоматизируем</a></li></ol>
   </div></section>
+
+  <section class="src1" id="source">
+    <div class="copy"><h2>Клиент поменял заказ. Кто об этом узнал?</h2><p>Измените количество и посмотрите, какая цифра на каждом рабочем месте.</p></div>
+    <div class="ord"><p>Заказ, штук</p><div class="st3"><button type="button" data-q="-100" aria-label="Меньше">−</button><output id="q">1 200</output><button type="button" data-q="100" aria-label="Больше">+</button></div></div>
+    <div class="modes" role="group" aria-label="Как устроена работа"><button type="button" aria-pressed="true" data-m="0">Каждый ведёт своё</button><button type="button" aria-pressed="false" data-m="1">Источник один</button></div>
+    <ol class="places"></ol>
+    <p class="say1" id="say" aria-live="polite"></p>
+    <p class="more"><a href="#approach">Как мы к этому приходим</a></p>
+  </section>
 
   <section class="cases" id="cases">
     <div class="top"><h2>Кейсы</h2><p>Названия клиентов не раскрываем. Часы и рубли на карточках расчётные, внутри видно, из чего они сложились.</p></div>
@@ -52,13 +61,13 @@
   </section>
 
   <section class="calc wk">
-    <div class="copy"><h2>Сколько стоит ваша рутина</h2><p>Это рабочая неделя команды: строка это сотрудник, клетка это час. Закрасьте часы, которые уходят на одну ручную задачу.</p></div>
+    <div class="copy"><h2>Сколько стоит ваша рутина</h2><p>Это рабочая неделя команды: строка это рабочее место, клетка это час. Закрасьте часы, которые уходят на одну ручную задачу.</p></div>
     <output class="sum" id="c-out" for="c-p c-h c-r"></output>
     <div class="grid" id="week"><div class="days" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span></div>
       <div class="cells"><canvas aria-hidden="true"></canvas><i class="grab" aria-hidden="true"><b>Потяните</b></i></div></div>
     <div class="set">
-      <div class="st3"><button type="button" data-for="c-p" data-by="-1" aria-label="Меньше сотрудников">−</button><input id="c-p" type="number" inputmode="numeric" min="1" max="99" value="2" aria-labelledby="l-p"><button type="button" data-for="c-p" data-by="1" aria-label="Больше сотрудников">+</button><label id="l-p" for="c-p">сотрудника</label></div>
-      <div class="st3"><button type="button" data-for="c-h" data-by="-1" aria-label="Меньше часов">−</button><input id="c-h" type="number" inputmode="decimal" min="0.5" max="40" step="0.5" value="6" aria-labelledby="l-h"><button type="button" data-for="c-h" data-by="1" aria-label="Больше часов">+</button><label id="l-h" for="c-h">часов в неделю у каждого</label></div>
+      <div class="st3"><button type="button" data-for="c-p" data-by="-1" aria-label="Меньше рабочих мест">−</button><input id="c-p" type="number" inputmode="numeric" min="1" max="99" value="2" aria-labelledby="l-p"><button type="button" data-for="c-p" data-by="1" aria-label="Больше рабочих мест">+</button><label id="l-p" for="c-p">рабочих места</label></div>
+      <div class="st3"><button type="button" data-for="c-h" data-by="-1" aria-label="Меньше часов">−</button><input id="c-h" type="number" inputmode="decimal" min="0.5" max="40" step="0.5" value="6" aria-labelledby="l-h"><button type="button" data-for="c-h" data-by="1" aria-label="Больше часов">+</button><label id="l-h" for="c-h">часов в неделю на каждом</label></div>
       <div class="st3"><button type="button" data-for="c-r" data-by="-50" aria-label="Дешевле час">−</button><input id="c-r" type="text" inputmode="numeric" autocomplete="off" maxlength="6" value="500" aria-labelledby="l-r"><button type="button" data-for="c-r" data-by="50" aria-label="Дороже час">+</button><label id="l-r" for="c-r">₽ стоит час работы</label></div>
     </div>
   </section>
@@ -73,6 +82,8 @@
       <li style="--i:3"><h3>Передаём</h3><p class="get">Всё остаётся у вас</p><div><p class="say">Учим людей на их же задачах и остаёмся на связи, пока всё не пойдёт ровно.</p></div>
         <figure class="vis"><ul class="kept"><li>Данные перенесены</li><li>Сотрудники обучены</li><li>Короткая инструкция у вас</li><li>Мы на связи</li></ul></figure></li>
     </ol></section>
+
+  <section class="posts"><h2>Статьи</h2><a href="#post-mark"><svg viewBox="0 0 510 250" aria-hidden="true"><rect x="60" y="96" width="74" height="74" fill="#d9dbd6"/><rect x="85" y="108" width="11" height="11" fill="#1a1c1e"/><rect x="98" y="108" width="11" height="11" fill="#1a1c1e"/><rect x="72" y="121" width="11" height="11" fill="#1a1c1e"/><rect x="85" y="121" width="11" height="11" fill="#1a1c1e"/><rect x="111" y="121" width="11" height="11" fill="#1a1c1e"/><rect x="72" y="134" width="11" height="11" fill="#1a1c1e"/><rect x="98" y="134" width="11" height="11" fill="#1a1c1e"/><rect x="111" y="134" width="11" height="11" fill="#1a1c1e"/><rect x="85" y="147" width="11" height="11" fill="#1a1c1e"/><rect x="98" y="147" width="11" height="11" fill="#1a1c1e"/><rect x="158" y="82" width="74" height="74" fill="#d9dbd6"/><rect x="170" y="94" width="11" height="11" fill="#1a1c1e"/><rect x="196" y="94" width="11" height="11" fill="#1a1c1e"/><rect x="209" y="94" width="11" height="11" fill="#1a1c1e"/><rect x="183" y="107" width="11" height="11" fill="#1a1c1e"/><rect x="196" y="107" width="11" height="11" fill="#1a1c1e"/><rect x="170" y="120" width="11" height="11" fill="#1a1c1e"/><rect x="183" y="120" width="11" height="11" fill="#1a1c1e"/><rect x="209" y="120" width="11" height="11" fill="#1a1c1e"/><rect x="170" y="133" width="11" height="11" fill="#1a1c1e"/><rect x="196" y="133" width="11" height="11" fill="#1a1c1e"/><rect x="209" y="133" width="11" height="11" fill="#1a1c1e"/><rect x="256" y="96" width="74" height="74" fill="#ef4a1d"/><rect x="268" y="108" width="11" height="11" fill="#1a1c1e"/><rect x="281" y="108" width="11" height="11" fill="#1a1c1e"/><rect x="307" y="108" width="11" height="11" fill="#1a1c1e"/><rect x="268" y="121" width="11" height="11" fill="#1a1c1e"/><rect x="294" y="121" width="11" height="11" fill="#1a1c1e"/><rect x="307" y="121" width="11" height="11" fill="#1a1c1e"/><rect x="281" y="134" width="11" height="11" fill="#1a1c1e"/><rect x="294" y="134" width="11" height="11" fill="#1a1c1e"/><rect x="268" y="147" width="11" height="11" fill="#1a1c1e"/><rect x="281" y="147" width="11" height="11" fill="#1a1c1e"/><rect x="307" y="147" width="11" height="11" fill="#1a1c1e"/><rect x="354" y="82" width="74" height="74" fill="#d9dbd6"/><rect x="379" y="94" width="11" height="11" fill="#1a1c1e"/><rect x="392" y="94" width="11" height="11" fill="#1a1c1e"/><rect x="366" y="107" width="11" height="11" fill="#1a1c1e"/><rect x="379" y="107" width="11" height="11" fill="#1a1c1e"/><rect x="405" y="107" width="11" height="11" fill="#1a1c1e"/><rect x="366" y="120" width="11" height="11" fill="#1a1c1e"/><rect x="392" y="120" width="11" height="11" fill="#1a1c1e"/><rect x="405" y="120" width="11" height="11" fill="#1a1c1e"/><rect x="379" y="133" width="11" height="11" fill="#1a1c1e"/><rect x="392" y="133" width="11" height="11" fill="#1a1c1e"/><rect x="30" y="184" width="450" height="8" fill="#5a6063"/></svg><small>Маркировка</small><b>Маркировка заморозки с 2027 года: что успеть до марта</b><p>Сроки, пять шагов подготовки и где теряют время.</p></a><a href="#post-ai"><svg viewBox="0 0 510 250" aria-hidden="true"><rect x="60" y="64" width="368" height="24" fill="#ef4a1d"/><rect x="60" y="102" width="344" height="24" fill="#d9dbd6"/><rect x="60" y="140" width="336" height="24" fill="#9aa0a0"/><rect x="60" y="178" width="312" height="24" fill="#6d7374"/></svg><small>Искусственный интеллект</small><b>Почему ИИ в компании упирается не в модель</b><p>Что мешает на самом деле и с чего начать вместо бота.</p></a><a href="#post-ask"><svg viewBox="0 0 510 250" aria-hidden="true"><rect x="84" y="52" width="68" height="36" fill="#d9dbd6"/><rect x="176" y="52" width="68" height="36" fill="#d9dbd6"/><rect x="268" y="52" width="68" height="36" fill="#d9dbd6"/><rect x="360" y="52" width="68" height="36" fill="#d9dbd6"/><rect x="84" y="108" width="68" height="36" fill="#d9dbd6"/><rect x="176" y="108" width="68" height="36" fill="#d9dbd6"/><rect x="268" y="108" width="68" height="36" fill="#ef4a1d"/><rect x="360" y="108" width="68" height="36" fill="#4b5154"/><rect x="84" y="164" width="68" height="36" fill="#4b5154"/><rect x="176" y="164" width="68" height="36" fill="#4b5154"/><rect x="268" y="164" width="68" height="36" fill="#4b5154"/><rect x="360" y="164" width="68" height="36" fill="#4b5154"/></svg><small>Практика</small><b>12 вопросов до покупки программы</b><p>Что спросить на рабочем месте, чтобы не купить лишнее.</p></a></section>
 
   <section id="price">
     <h2>Сколько это стоит</h2>
@@ -93,8 +104,100 @@
     <details><summary>С кем нам предстоит работать?</summary><p>Напрямую с нами. Нас двое, поэтому тот, кто разбирается в вашей проблеме, её и решает. Если понадобятся узкие специалисты, предупредим заранее.</p></details>
   </section>
 </div>
+<div class="view" id="approach" hidden>
+  <section class="ahead"><h1>Сначала разбираемся, как идёт работа. Потом выбираем программы</h1><p class="lead">Программу можно поставить за неделю. Если до этого не понять, где рвётся процесс, она закрепит тот же беспорядок, только быстрее.</p></section>
+  <section class="prin"><h2>На чём стоит наш подход</h2>
+    <div><h3>Смотрим на рабочее место, а не ищем виноватого</h3><p>Что сюда приходит, что здесь решают и куда это уходит дальше. Люди меняются, а место и его связи остаются.</p></div>
+    <div><h3>Берём процесс целиком</h3><p>Если навести порядок в одном отделе, проблема переезжает к соседям. Продажи, производство и маркетинг связаны, поэтому смотрим на них вместе.</p></div>
+    <div><h3>Программ может быть много, источник правды один</h3><p>Третья программа сама по себе не беда. Беда, когда одну цифру ведут в трёх местах. Решаем, где она главная, остальные берут её оттуда.</p></div>
+    <div><h3>Новое ставим в последнюю очередь</h3><p>Сначала убираем лишний шаг. Потом настраиваем то, что уже куплено, и связываем между собой. Свой код и искусственный интеллект нужны там, где этого не хватило.</p></div>
+    <div><h3>Не обещаем процентов до разбора</h3><p>Сначала договариваемся, по какому показателю судить о результате, и записываем, какой он сейчас. После запуска сверяем с ним.</p></div>
+  </section>
+  
+  <section class="deep"><h2>Подробно о подходе</h2><a href="#approach-place"><b>Как мы разбираем рабочее место</b><span>Четыре вопроса, пять примеров и список того, что спрашиваем у вас.</span></a><a href="#approach-source"><b>Откуда берётся верная цифра</b><span>Как назначить цифре одно место, чтобы таблицы перестали спорить.</span></a><a href="#approach-ladder"><b>Почему новая программа идёт последней</b><span>Пять ступеней от «убрать лишнее» до искусственного интеллекта.</span></a></section>
+  <section class="keep"><h2>Чего не трогаем</h2>
+    <div><h3>Бухгалтерский учёт</h3><p>Он остаётся как есть. Работаем с управленческим: заказы, план, задачи, остатки.</p></div>
+    <div><h3>Программы, которые справляются</h3><p>Не меняем их ради новизны. Связываем с остальными.</p></div>
+    <div><h3>Решения</h3><p>Программа собирает цифры и предупреждает. Что делать, решают люди.</p></div>
+  </section>
+  <section class="mark devs"><h2>Есть свои разработчики?</h2><p>Тогда писать будут они. Мы разберём процесс, поставим им понятную задачу и проверим, что результат работает на рабочем месте.</p></section>
+  <a class="next" href="#cases"><span>Как это выглядит на деле</span><b>Кейсы</b></a>
+</div>
+<div class="view" id="approach-place" hidden>
+  <section class="ahead sm"><p class="crumb"><a href="#approach">Подход</a></p><h1>Как мы разбираем рабочее место</h1><p class="lead">Программа работает не с отделом, а с местом: сюда пришли данные, здесь приняли решение, дальше ушёл результат. С этого и начинаем.</p></section>
+  <section class="dark desk5"><div class="copy"><h2>Пять мест для примера</h2><p>Одни и те же четыре вопроса на каждом. Ответы складываются в карту, и видно, где она рвётся.</p></div>
+    <div class="pick" role="group" aria-label="Рабочее место"></div>
+    <dl class="ans" aria-live="polite"></dl>
+    <p class="note">Типовые ответы для примера. У вас они будут свои.</p>
+  </section>
+  <section class="ask"><h2>Что спрашиваем</h2>
+    <div><h3>Что приходит</h3><ul class="yes"><li>Откуда вы узнаёте, что пора начинать?</li><li>Каких данных не хватает чаще всего?</li><li>Что приходится переписывать из другой программы?</li></ul></div>
+    <div><h3>Что решают</h3><ul class="yes"><li>Какое решение сегодня было самым трудным?</li><li>По какой цифре вы его приняли?</li><li>Что вы решаете сами, а что идёте согласовывать?</li></ul></div>
+    <div><h3>Что уходит</h3><ul class="yes"><li>Кто ждёт ваш результат?</li><li>Как он узнаёт, что всё готово?</li><li>Кто читает отчёт, который вы заполняете?</li></ul></div>
+    <div><h3>Где рвётся</h3><ul class="yes"><li>Что вы делаете, когда цифры не сошлись?</li><li>Кому звоните, когда всё встало?</li><li>Что случится, если вас не будет неделю?</li></ul></div>
+  </section>
+  <section class="mark devs"><h2>Что остаётся у вас</h2><p>Карта: рабочие места, что между ними ходит и где оно теряется. Она пригодится, даже если автоматизировать будете без нас.</p></section>
+  <a class="next" href="#approach-source"><span>Дальше о подходе</span><b>Откуда берётся верная цифра</b></a>
+</div>
+<div class="view" id="approach-source" hidden>
+  <section class="ahead sm"><p class="crumb"><a href="#approach">Подход</a></p><h1>Откуда берётся верная цифра</h1><p class="lead">На совещании спорят, чья таблица правильная. Значит, у цифры нет хозяина. Его назначают до того, как связывать программы.</p></section>
+  <section class="own"><h2>У каждой цифры одно место</h2><div class="pick2" role="group" aria-label="Цифра"></div><dl class="ans2" aria-live="polite"></dl><p class="src">Пример раскладки. У вас хозяева цифр могут быть другими.</p></section>
+  <section class="prin"><h2>Правила, которые держат порядок</h2>
+    <div><h3>Меняют в одном месте</h3><p>Остальные программы цифру показывают, но не правят. Тогда ей неоткуда разойтись.</p></div>
+    <div><h3>Видно, кто и почему изменил</h3><p>У правки есть автор, время и причина. Спор решается за минуту, а не на совещании.</p></div>
+    <div><h3>Если связь пропала, об этом говорят</h3><p>Программа не молчит и не показывает вчерашнее как сегодняшнее. Рядом с цифрой стоит время, на которое она верна.</p></div>
+    <div><h3>Бухгалтерия получает готовое</h3><p>Бухгалтерский учёт не перестраиваем. Он забирает проверенные данные из управленческого.</p></div>
+  </section>
+  <a class="next" href="#approach-ladder"><span>Дальше о подходе</span><b>Почему новая программа идёт последней</b></a>
+</div>
+<div class="view" id="approach-ladder" hidden>
+  <section class="ahead sm"><p class="crumb"><a href="#approach">Подход</a></p><h1>Почему новая программа идёт последней</h1><p class="lead">Каждая следующая ступень дороже и дольше предыдущей. Поднимаемся, только если прежней не хватило.</p></section>
+  <section class="stairs"><h2>Одна задача на пяти ступенях</h2><p class="sub">Мастер каждый вечер собирает сводку выпуска за день.</p>
+    <ol><li><h3>Убрать</h3><p>Сводку ведут в двух файлах, второй никто не открывает. Оставляем один.</p></li><li><h3>Настроить</h3><p>В учётной системе уже есть похожий отчёт. Доводим его до нужного вида.</p></li><li><h3>Связать</h3><p>Выпуск отмечают на линии, и он сам попадает в план и на склад.</p></li><li><h3>Написать</h3><p>Готового экрана для мастера нет. Делаем свой, на три кнопки.</p></li><li><h3>Подключить ИИ</h3><p>Причины простоев пишут обычными словами. ИИ раскладывает их по видам, мастер подтверждает.</p></li></ol>
+  </section>
+  <section class="prin"><h2>Где искусственный интеллект на месте</h2>
+    <div><h3>Подходит</h3><p>Разобрать письмо или заметку, найти ответ в инструкциях, подготовить черновик. Ошибку здесь легко заметить и поправить.</p></div>
+    <div><h3>Не подходит</h3><p>Посчитать остаток, закрыть смену, списать партию. Здесь нужен точный расчёт, а не вероятный ответ.</p></div>
+    <div><h3>Условие</h3><p>ИИ видит только то, что положено сотруднику, и предлагает. Подтверждает человек.</p></div>
+  </section>
+  <a class="next" href="#cases"><span>Как это выглядит на деле</span><b>Кейсы</b></a>
+</div>
+<div class="view" id="blog" hidden>
+  <section class="ahead sm"><h1>Статьи</h1><p class="lead">Разбираем то, о чём нас спрашивают, и то, что скоро станет обязательным. С источниками и без обещаний.</p></section>
+  <section class="posts"><a href="#post-mark"><svg viewBox="0 0 510 250" aria-hidden="true"><rect x="60" y="96" width="74" height="74" fill="#d9dbd6"/><rect x="85" y="108" width="11" height="11" fill="#1a1c1e"/><rect x="98" y="108" width="11" height="11" fill="#1a1c1e"/><rect x="72" y="121" width="11" height="11" fill="#1a1c1e"/><rect x="85" y="121" width="11" height="11" fill="#1a1c1e"/><rect x="111" y="121" width="11" height="11" fill="#1a1c1e"/><rect x="72" y="134" width="11" height="11" fill="#1a1c1e"/><rect x="98" y="134" width="11" height="11" fill="#1a1c1e"/><rect x="111" y="134" width="11" height="11" fill="#1a1c1e"/><rect x="85" y="147" width="11" height="11" fill="#1a1c1e"/><rect x="98" y="147" width="11" height="11" fill="#1a1c1e"/><rect x="158" y="82" width="74" height="74" fill="#d9dbd6"/><rect x="170" y="94" width="11" height="11" fill="#1a1c1e"/><rect x="196" y="94" width="11" height="11" fill="#1a1c1e"/><rect x="209" y="94" width="11" height="11" fill="#1a1c1e"/><rect x="183" y="107" width="11" height="11" fill="#1a1c1e"/><rect x="196" y="107" width="11" height="11" fill="#1a1c1e"/><rect x="170" y="120" width="11" height="11" fill="#1a1c1e"/><rect x="183" y="120" width="11" height="11" fill="#1a1c1e"/><rect x="209" y="120" width="11" height="11" fill="#1a1c1e"/><rect x="170" y="133" width="11" height="11" fill="#1a1c1e"/><rect x="196" y="133" width="11" height="11" fill="#1a1c1e"/><rect x="209" y="133" width="11" height="11" fill="#1a1c1e"/><rect x="256" y="96" width="74" height="74" fill="#ef4a1d"/><rect x="268" y="108" width="11" height="11" fill="#1a1c1e"/><rect x="281" y="108" width="11" height="11" fill="#1a1c1e"/><rect x="307" y="108" width="11" height="11" fill="#1a1c1e"/><rect x="268" y="121" width="11" height="11" fill="#1a1c1e"/><rect x="294" y="121" width="11" height="11" fill="#1a1c1e"/><rect x="307" y="121" width="11" height="11" fill="#1a1c1e"/><rect x="281" y="134" width="11" height="11" fill="#1a1c1e"/><rect x="294" y="134" width="11" height="11" fill="#1a1c1e"/><rect x="268" y="147" width="11" height="11" fill="#1a1c1e"/><rect x="281" y="147" width="11" height="11" fill="#1a1c1e"/><rect x="307" y="147" width="11" height="11" fill="#1a1c1e"/><rect x="354" y="82" width="74" height="74" fill="#d9dbd6"/><rect x="379" y="94" width="11" height="11" fill="#1a1c1e"/><rect x="392" y="94" width="11" height="11" fill="#1a1c1e"/><rect x="366" y="107" width="11" height="11" fill="#1a1c1e"/><rect x="379" y="107" width="11" height="11" fill="#1a1c1e"/><rect x="405" y="107" width="11" height="11" fill="#1a1c1e"/><rect x="366" y="120" width="11" height="11" fill="#1a1c1e"/><rect x="392" y="120" width="11" height="11" fill="#1a1c1e"/><rect x="405" y="120" width="11" height="11" fill="#1a1c1e"/><rect x="379" y="133" width="11" height="11" fill="#1a1c1e"/><rect x="392" y="133" width="11" height="11" fill="#1a1c1e"/><rect x="30" y="184" width="450" height="8" fill="#5a6063"/></svg><small>Маркировка</small><b>Маркировка заморозки с 2027 года: что успеть до марта</b><p>Сроки, пять шагов подготовки и где теряют время.</p></a><a href="#post-ai"><svg viewBox="0 0 510 250" aria-hidden="true"><rect x="60" y="64" width="368" height="24" fill="#ef4a1d"/><rect x="60" y="102" width="344" height="24" fill="#d9dbd6"/><rect x="60" y="140" width="336" height="24" fill="#9aa0a0"/><rect x="60" y="178" width="312" height="24" fill="#6d7374"/></svg><small>Искусственный интеллект</small><b>Почему ИИ в компании упирается не в модель</b><p>Что мешает на самом деле и с чего начать вместо бота.</p></a><a href="#post-ask"><svg viewBox="0 0 510 250" aria-hidden="true"><rect x="84" y="52" width="68" height="36" fill="#d9dbd6"/><rect x="176" y="52" width="68" height="36" fill="#d9dbd6"/><rect x="268" y="52" width="68" height="36" fill="#d9dbd6"/><rect x="360" y="52" width="68" height="36" fill="#d9dbd6"/><rect x="84" y="108" width="68" height="36" fill="#d9dbd6"/><rect x="176" y="108" width="68" height="36" fill="#d9dbd6"/><rect x="268" y="108" width="68" height="36" fill="#ef4a1d"/><rect x="360" y="108" width="68" height="36" fill="#4b5154"/><rect x="84" y="164" width="68" height="36" fill="#4b5154"/><rect x="176" y="164" width="68" height="36" fill="#4b5154"/><rect x="268" y="164" width="68" height="36" fill="#4b5154"/><rect x="360" y="164" width="68" height="36" fill="#4b5154"/></svg><small>Практика</small><b>12 вопросов до покупки программы</b><p>Что спросить на рабочем месте, чтобы не купить лишнее.</p></a></section>
+  <section class="soon"><h2>Готовим</h2><ul><li>Сколько подписок оплачивает компания и кто в них заходит</li><li>Когда хватит готовой программы, а когда пора писать свою</li><li>План меняется каждый день: что считать, а что оставить людям</li></ul></section>
+</div>
+<div class="view" id="post-ask" hidden>
+  <article><p class="crumb"><a href="#blog">Статьи</a> <span>Практика</span></p><h1>12 вопросов до покупки программы</h1><p class="lead">Программу обычно выбирают по списку функций. Но функции почти у всех одинаковые, а рвётся у каждой компании в своём месте.</p>
+    <p>Мы задаём эти вопросы там, где работу делают: у плановика, на складе, рядом с линией. Хватает часа на одно рабочее место. Спрашивайте не «что вам неудобно», а «покажите, как вы это делали сегодня». На первое отвечают мнением, на второе фактами.</p>
+    <h2>Что приходит</h2><ol><li>Откуда вы узнаёте, что пора начинать?</li><li>Каких данных не хватает чаще всего?</li><li>Что вы переписываете из другой программы?</li></ol>
+    <h2>Что решают</h2><ol start="4"><li>Какое решение сегодня было самым трудным?</li><li>По какой цифре вы его приняли?</li><li>Что решаете сами, а что идёте согласовывать?</li></ol>
+    <h2>Что уходит дальше</h2><ol start="7"><li>Кто ждёт ваш результат?</li><li>Как он узнаёт, что всё готово?</li><li>Кто читает отчёт, который вы заполняете?</li></ol>
+    <h2>Где рвётся</h2><ol start="10"><li>Что вы делаете, когда цифры не сошлись?</li><li>Кому звоните, когда всё встало?</li><li>Что случится, если вас не будет неделю?</li></ol>
+    <h2>Что делать с ответами</h2><p>Выпишите все места, где данные переносят руками или уточняют по телефону. Отметьте, где из-за этого ждут или переделывают. Скорее всего, таких мест окажется два или три, и начинать стоит с них.</p><p>Если отчёт никто не читает, его не автоматизируют, а отменяют. Это самая дешёвая автоматизация из всех.</p></article>
+  <a class="next" href="#approach-place"><span>Подробнее о подходе</span><b>Как мы разбираем рабочее место</b></a>
+</div>
+<div class="view" id="post-ai" hidden>
+  <article><p class="crumb"><a href="#blog">Статьи</a> <span>Искусственный интеллект</span></p><h1>Почему ИИ в компании упирается не в модель</h1><p class="lead">Модели уже умеют многое. Чаще мешает другое: им неоткуда взять верные данные и некуда вернуть результат.</p>
+    <h2>Что называют главной помехой</h2><p>В отчёте Anthropic о состоянии ИИ-агентов за 2026 год опросили больше 500 технических руководителей в США. Вот что им мешает расширять применение агентов:</p>
+    <dl class="bars"><div style="--v:46"><dt>Связь с действующими системами</dt><dd>46%</dd></div><div style="--v:43"><dt>Стоимость внедрения</dt><dd>43%</dd></div><div style="--v:42"><dt>Доступ к данным и их качество</dt><dd>42%</dd></div><div style="--v:39"><dt>Перестройка работы</dt><dd>39%</dd></div></dl>
+    <p>Отчёт выпустил разработчик ИИ, а опрос американский, поэтому на российские компании переносить его стоит осторожно. Но с тем же сталкиваются и здесь: остаток в программе один, на полке другой, и никакая модель этого не исправит.</p>
+    <h2>Чем заканчивается спешка</h2><p>В июне 2025 года аналитики Gartner предсказали, что больше 40% проектов с ИИ-агентами закроют до конца 2027 года. Причины: растущие расходы, неясная польза и слабый контроль рисков. Там же сказано, что многим задачам, которые называют агентскими, агент не нужен.</p>
+    <h2>С чего начать вместо этого</h2><ol><li>Выберите одно рабочее место и одну задачу, где читают и пишут текст.</li><li>Проверьте, откуда берутся данные и кто отвечает за их точность.</li><li>Договоритесь, кто подтверждает ответ и что делать, если он неверный.</li><li>Запишите, сколько времени задача занимает сейчас. Без этого потом нечего будет сравнивать.</li></ol><p>Если на втором шаге выяснилось, что цифру ведут в трёх местах, начинайте с неё. Возможно, после этого ИИ и не понадобится.</p>
+    <p class="src">Источники: <a href="https://resources.anthropic.com/hubfs/The%202026%20State%20of%20AI%20Agents%20Report.pdf" target="_blank" rel="noopener">отчёт Anthropic</a>, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">прогноз Gartner</a>.</p></article>
+  <a class="next" href="#approach-ladder"><span>Подробнее о подходе</span><b>Почему новая программа идёт последней</b></a>
+</div>
+<div class="view" id="post-mark" hidden>
+  <article><p class="crumb"><a href="#blog">Статьи</a> <span>Маркировка</span></p><h1>Маркировка заморозки с 2027 года: что успеть до марта</h1><p class="lead">Регистрация начинается 1 марта 2027 года, первые коды понадобятся 1 июня. На подготовку учёта и линии остаётся меньше, чем кажется.</p>
+    <h2>Сроки</h2><dl class="dates"><dt>1 марта 2027</dt><dd>Регистрация участников, маркировать можно добровольно</dd><dt>1 июня 2027</dt><dd>Отдельные овощи, фрукты, ягоды и грибы</dd><dt>1 октября 2027</dt><dd>Отдельные виды рыбы, рыбной продукции, ракообразных и моллюсков</dd><dt>1 февраля 2028</dt><dd>Остальные полуфабрикаты и замороженная продукция. С этой же даты фермерские хозяйства и сельхозкооперативы</dd><dt>1 марта 2029</dt><dd>Сведения об обороте и выводе из оборота</dd></dl>
+    <p>Относится ли к перечню именно ваш товар, решают его коды ТН ВЭД и ОКПД2. Проверьте их по тексту постановления, а не по названию продукта.</p>
+    <h2>Что сделать до марта</h2><ol><li>Сверить коды товаров с перечнем и выписать, что и с какого срока маркировать.</li><li>Навести порядок в карточках товаров: один продукт, одна карточка, один вес.</li><li>Решить, где код наносят и кто проверяет, что он читается.</li><li>Понять, как коды попадут в учёт и в документы без ручного переноса.</li><li>Пройти весь путь на одной партии, до того как это станет обязательным.</li></ol>
+    <h2>Где чаще теряют время</h2><p>Не на печати кода. Теряют там, где одни и те же данные вносят в учёт, в сервис маркировки и в электронные документы. Каждая партия добавляет ручных шагов, и ошибка находится, когда товар уже у клиента.</p>
+    <p class="src">Сроки сверены 23 декабря 2026 года с <a href="https://pravo.ppt.ru/postanovlenie/pravitelstvo/n-1646-362595" target="_blank" rel="noopener">текстом постановления № 1646 от 30.11.2026</a>. Коротко о нём: <a href="https://ppt.ru/news/markirovka-tovarov/polufabrikaty-i-zamorozhennuyu-produktsiyu-nachnut-markirovat-s-2027-goda" target="_blank" rel="noopener">обзор ppt.ru</a>.</p></article>
+  <a class="next" href="#case-marking"><span>Как это сделали на производстве</span><b>Одно окно вместо трёх программ</b></a>
+</div>
 <div class="view" id="case-marking" hidden>
-  <section class="chead"><div class="copy"><p class="meta"><span class="gain">Расчёт: −20 часов в месяц</span><span class="done">Сделано</span></p><h1>Коды маркировки больше не переносят руками</h1><p class="lead">Производство с маркированной продукцией. Одни и те же данные вносили в учёт, в сервис маркировки и в электронные документы.</p><p class="basis">Если 2 сотрудника переносят коды по 30 минут в день, за 20 рабочих дней это 20 часов.</p><div class="acts"><a class="btn" href="#contacts" data-call data-like="у нас похоже на ваш кейс «маркировка»">Запланировать звонок</a></div></div><img src="img/w_mark.webp" width="1400" height="900" alt="Коробки с кодами на конвейере проходят через сканер"></section>
+  <section class="chead"><div class="copy"><p class="meta"><span class="gain">Расчёт: −20 часов в месяц</span><span class="done">Сделано</span></p><h1>Коды маркировки больше не переносят руками</h1><p class="lead">Производство с маркированной продукцией. Одни и те же данные вносили в учёт, в сервис маркировки и в электронные документы.</p><p class="basis">Если на 2 рабочих местах переносят коды по 30 минут в день, за 20 рабочих дней это 20 часов.</p><div class="acts"><a class="btn" href="#contacts" data-call data-like="у нас похоже на ваш кейс «маркировка»">Запланировать звонок</a></div></div><img src="img/w_mark.webp" width="1400" height="900" alt="Коробки с кодами на конвейере проходят через сканер"></section>
   <section class="story">
     <div><h2>Что мешало</h2><p>Каждая партия проходила через несколько программ, и между ними данные переносил человек.</p><p>Чем больше продукции, тем больше ручных шагов и мест, где можно ошибиться.</p></div>
     <div><h2>Что сделали</h2><ul class="yes"><li>Собрали операции маркировки в одной программе для рабочего места</li><li>Связали её с сервисом маркировки и электронным документооборотом</li><li>Выстроили действия в один порядок: сотрудник идёт по шагам</li></ul></div>
@@ -111,18 +214,26 @@
   <a class="next" href="#case-tasks"><span>Следующий кейс</span><b>Заявки и часы в одном месте</b></a>
 </div>
 <div class="view" id="case-tasks" hidden>
-  <section class="chead"><div class="copy"><p class="meta"><span class="gain">Расчёт: −25 часов в месяц</span><span class="done">Сделано</span></p><h1>От заявки клиента до акта в одной системе</h1><p class="lead">Сервисная компания, несколько клиентов. Заявки приходили по почте, в мессенджерах и по телефону, а часы собирали вручную в конце месяца.</p><p class="basis">Если 6 сотрудников тратят на поиск и запись по 10 минут в день, а сводка занимает 5 часов, за месяц это 25 часов.</p><div class="acts"><a class="btn" href="#contacts" data-call data-like="у нас похоже на ваш кейс «задачи и учёт времени»">Запланировать звонок</a></div></div><img src="img/w_task.webp" width="1400" height="900" alt="Доска с заявками: новые, в работе, готово"></section>
+  <section class="chead"><div class="copy"><p class="meta"><span class="gain">Расчёт: −25 часов в месяц</span><span class="done">Сделано</span></p><h1>От заявки клиента до акта в одной системе</h1><p class="lead">Сервисная компания, несколько клиентов. Заявки приходили по почте, в мессенджерах и по телефону, а часы собирали вручную в конце месяца.</p><p class="basis">Если на 6 рабочих местах ищут и записывают по 10 минут в день, а сводка занимает 5 часов, за месяц это 25 часов.</p><div class="acts"><a class="btn" href="#contacts" data-call data-like="у нас похоже на ваш кейс «задачи и учёт времени»">Запланировать звонок</a></div></div><img src="img/w_task.webp" width="1400" height="900" alt="Доска с заявками: новые, в работе, готово"></section>
+  <section class="shot"><div class="copy"><h2>Одна заявка глазами трёх людей</h2><p>Передвиньте заявку и посмотрите, что изменилось у клиента и в отчёте за месяц.</p></div>
+    <div class="ui" id="ts"><div class="uib tabs" role="group" aria-label="Чей экран"><button type="button" aria-pressed="true">Исполнитель</button><button type="button" aria-pressed="false">Клиент</button><button type="button" aria-pressed="false">Руководитель</button></div><div id="ts-in" aria-live="polite"></div></div>
+    <p class="src">Экран нарисован для сайта, данные условные. У заказчика система выглядит иначе.</p></section>
+  
   <section class="story">
     <div><h2>Что мешало</h2><p>Задачи вели в разных инструментах, и следить за сроками было трудно.</p><p>Закрытие месяца превращалось в сбор часов по людям, а потом в ручной перенос в бухгалтерию.</p></div>
     <div><h2>Что сделали</h2><ul class="yes"><li>Доски задач со сроками, ответственными и напоминаниями</li><li>Портал, где клиент сам заводит обращение и видит его статус</li><li>Учёт времени по задачам и проектам, порядок закрытия месяца</li><li>Передача часов в бухгалтерию и подготовка актов</li><li>ИИ-помощник на модели DeepSeek: отвечает на вопросы и помогает решать задачи в пределах прав сотрудника</li></ul></div>
     <div class="res"><h2>Что изменилось</h2><ul class="yes"><li>Заявки, переписка и часы лежат в одном месте</li><li>Руководитель видит загрузку и просрочки, не собирая отчёт</li><li>Акты готовятся из уже внесённых данных</li><li>У клиентов есть свой канал для обращений</li></ul></div>
   </section>
+  <section class="why"><h2>Почему решили именно так</h2>
+    <div><h3>Часы пишут прямо в заявке</h3><p>Пока работа перед глазами, это несколько секунд. В конце месяца то же самое приходится вспоминать.</p></div>
+    <div><h3>Клиент видит статус сам</h3><p>Вопрос «что с моей заявкой» возникает, когда ответа негде посмотреть. У клиента появилось своё окно.</p></div>
+    <div><h3>В бухгалтерию уходит готовое</h3><p>Её программу не трогали. Она получает часы, когда месяц уже закрыт и сверен.</p></div></section>
   <section class="fit"><h2>Похоже на вас, если</h2><ul><li>Вы продаёте время специалистов: сервис, ИТ, проектирование, ремонт</li><li>Клиент спрашивает «что с моей заявкой», и ответ приходится искать</li><li>Последние дни месяца уходят на сверку часов</li></ul></section>
 
   <a class="next" href="#case-desk"><span>Следующий кейс</span><b>Платите только за нужные программы</b></a>
 </div>
 <div class="view" id="case-desk" hidden>
-  <section class="chead"><div class="copy"><p class="meta"><span class="gain">Расчёт: −10 000 ₽ в месяц</span><span class="done">Есть готовый пример</span></p><h1>Платите только за те программы, в которых работаете</h1><p class="lead">Компания годами набирает сервисы: один для задач, другой для файлов, третий завёл бывший сотрудник. Удачные оставляем и связываем между собой, лишние отключаем.</p><p class="basis">Если у 10 сотрудников по 2 лишние подписки за 500 ₽, это 10 000 ₽ в месяц.</p><div class="acts"><a class="btn" href="#contacts" data-call data-like="нам интересна «рабочая среда из веб-сервисов»">Запланировать звонок</a></div></div><img src="img/w_desk.webp" width="1400" height="900" alt="Окно браузера с плитками: задачи, документы, клиенты, календарь, чат, доступы. Рядом стопка отключённых программ"></section>
+  <section class="chead"><div class="copy"><p class="meta"><span class="gain">Расчёт: −10 000 ₽ в месяц</span><span class="done">Есть готовый пример</span></p><h1>Платите только за те программы, в которых работаете</h1><p class="lead">Компания годами набирает сервисы: один для задач, другой для файлов, третий завёл бывший сотрудник. Удачные оставляем и связываем между собой, лишние отключаем.</p><p class="basis">Если на 10 рабочих местах по 2 лишние подписки за 500 ₽, это 10 000 ₽ в месяц.</p><div class="acts"><a class="btn" href="#contacts" data-call data-like="нам интересна «рабочая среда из веб-сервисов»">Запланировать звонок</a></div></div><img src="img/w_desk.webp" width="1400" height="900" alt="Окно браузера с плитками: задачи, документы, клиенты, календарь, чат, доступы. Рядом стопка отключённых программ"></section>
   <section class="story">
     <div><h2>Что обычно мешает</h2><p>Подписку оплатили на всех, а заходят в неё несколько человек.</p><p>Две программы делают одно и то же, и данные расходятся.</p><p>Третью купили, но никого не научили, и она простаивает.</p></div>
     <div><h2>Что сделаем</h2><ul class="yes"><li>Составим список программ: сколько стоит каждая и кто ей пользуется</li><li>Найдём дубли, лишние места и подписки без дела</li><li>Подберём удачные веб-⁠сервисы для задач, документов, клиентов и связи</li><li>Свяжем их, чтобы одно и то же не вносили дважды</li><li>Перенесём данные, настроим доступы и обучим людей</li></ul></div>
@@ -149,20 +260,33 @@
 </div>
 <div class="view" id="case-plan" hidden>
   <section class="chead"><div class="copy"><p class="meta"><span class="gain">Цель: меньше списаний и простоев</span><span class="wip">В работе, запуск первой версии планируем в апреле 2027</span></p><h1>Один план для продаж, выпуска, сырья и отгрузок</h1><p class="lead">Производство с короткими сроками годности. Клиент меняет заказ, и за ним меняется всё: выпуск, сырьё, смены, отгрузка.</p><p class="basis">Главные деньги здесь в списаниях, простоях и срочных закупках. Ниже можно прикинуть их на своих числах.</p><div class="acts"><a class="btn" href="#contacts" data-call data-like="у нас похоже на ваш кейс «сквозной план производства»">Запланировать звонок</a></div></div><img src="img/w_plan.webp" width="1400" height="900" alt="План недели: изменённый заказ тянет за собой сырьё, выпуск, смены и отгрузку"></section>
+  <section class="shot"><div class="copy"><h2>Клиент увеличил заказ. Что видит плановик</h2><p id="ps-say" aria-live="polite"></p></div>
+    <div class="ui" id="ps"><div class="uib"><b>План недели</b><span id="ps-st"></span><button type="button" id="ps-go"></button></div>
+      <div class="gant"><div class="gh"><i></i><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span></div>
+        <div class="gr"><b>Линия 1</b><div><em data-k="a">Заказ 118</em><em data-k="b">Заказ 121</em></div></div>
+        <div class="gr"><b>Линия 2</b><div><em data-k="c">Заказ 119</em><em data-k="d">Заказ 122</em></div></div>
+        <div class="gr raw"><b>Сырьё</b><div><span></span><span></span><span></span><span></span><span></span></div></div></div>
+      <ul class="log" id="ps-log"></ul></div>
+    <p class="src">Экран нарисован для сайта, данные условные. У заказчика система выглядит иначе.</p></section>
+  
   <section class="story">
     <div><h2>Что мешало</h2><p>Каждое подразделение вело свой расчёт. После изменения заказа планы согласовывали вручную.</p><p>Нехватку сырья или людей трудно было увидеть заранее.</p></div>
     <div><h2>Что делаем</h2><ul class="yes"><li>Общий расчёт: заказы, прогноз, остатки, рецептуры, оборудование, графики смен</li><li>Пересчёт всей цепочки, когда меняется заказ</li><li>Потребность в сырье и людях по дням</li><li>Подбор партий к отгрузке с учётом сроков годности</li><li>Обмен с учётной системой в обе стороны: учёт остаётся на месте</li></ul></div>
     <div class="res"><h2>Чего ждём</h2><ul class="yes"><li>Дефицит видно заранее, а не в день отгрузки</li><li>Все отделы работают с одной версией плана</li><li>Понятно, кто и почему изменил план</li></ul><p class="src">Концепция и расчётные процессы готовы, система в разработке. Результат покажем после запуска.</p></div>
   </section>
-  <section class="calc">
-    <div class="copy"><h2>Прикиньте потери за месяц</h2><p>Точных цифр не нужно, хватит порядка. Числа стоят для примера, впишите свои.</p>
-      <div class="fields">
-        <label for="m-w">Списания, ₽ в месяц<input id="m-w" type="text" inputmode="numeric" autocomplete="off" maxlength="11" value="300 000"></label>
-        <label for="m-u">Переплата за срочные закупки, ₽<input id="m-u" type="text" inputmode="numeric" autocomplete="off" maxlength="11" value="120 000"></label>
-        <label for="m-h">Простои, часов в месяц<input id="m-h" type="number" inputmode="decimal" min="0" value="10"></label>
-        <label for="m-c">Час простоя, ₽<input id="m-c" type="text" inputmode="numeric" autocomplete="off" maxlength="11" value="25 000"></label>
-      </div></div>
+  <section class="why"><h2>Почему решили именно так</h2>
+    <div><h3>Учёт остался на месте</h3><p>Менять его ради плана дорого и опасно. План берёт данные из учёта и возвращает туда результат.</p></div>
+    <div><h3>Сначала расчёт, потом экраны</h3><p>Красивый экран с неверным расчётом вреднее таблицы. Поэтому расчётные процессы описали до разработки.</p></div>
+    <div><h3>Программа предлагает, решает плановик</h3><p>Она видит нехватку заранее и показывает варианты. Кто и почему выбрал вариант, остаётся в журнале.</p></div></section>
+  <section class="calc wk ls">
+    <div class="copy"><h2>Прикиньте потери за месяц</h2><p>Суммы стоят для примера. Потяните каждую полосу до своей, точность не нужна, хватит порядка.</p></div>
     <output class="sum" id="m-out" for="m-w m-u m-h m-c"></output>
+    <div class="rows" id="loss">
+      <div class="row" data-row="m-w"><div><h3 id="l-w">Списания</h3><div class="st3"><button type="button" data-for="m-w" data-by="-25000" aria-label="Меньше списаний">−</button><input id="m-w" type="text" inputmode="numeric" autocomplete="off" maxlength="11" value="300 000" aria-labelledby="l-w"><button type="button" data-for="m-w" data-by="25000" aria-label="Больше списаний">+</button><label for="m-w">₽</label></div></div><div class="cells"><canvas aria-hidden="true"></canvas><i class="grab" aria-hidden="true"><b>Потяните</b></i></div></div>
+      <div class="row" data-row="m-u"><div><h3 id="l-u">Переплата за срочные закупки</h3><div class="st3"><button type="button" data-for="m-u" data-by="-10000" aria-label="Меньше переплата">−</button><input id="m-u" type="text" inputmode="numeric" autocomplete="off" maxlength="11" value="120 000" aria-labelledby="l-u"><button type="button" data-for="m-u" data-by="10000" aria-label="Больше переплата">+</button><label for="m-u">₽</label></div></div><div class="cells"><canvas aria-hidden="true"></canvas><i class="grab" aria-hidden="true"></i></div></div>
+      <div class="row" data-row="m-h"><div><h3>Простои</h3><div class="st3"><button type="button" data-for="m-h" data-by="-1" aria-label="Меньше часов простоя">−</button><input id="m-h" type="number" inputmode="decimal" min="0" max="720" step="0.5" value="10" aria-labelledby="l-hh"><button type="button" data-for="m-h" data-by="1" aria-label="Больше часов простоя">+</button><label id="l-hh" for="m-h">часов</label></div><div class="st3"><button type="button" data-for="m-c" data-by="-5000" aria-label="Дешевле час простоя">−</button><input id="m-c" type="text" inputmode="numeric" autocomplete="off" maxlength="11" value="25 000" aria-labelledby="l-c"><button type="button" data-for="m-c" data-by="5000" aria-label="Дороже час простоя">+</button><label id="l-c" for="m-c">₽ за час</label></div></div><div class="cells"><canvas aria-hidden="true"></canvas><i class="grab" aria-hidden="true"></i></div></div>
+      <p class="unit" id="l-unit"></p>
+    </div>
   </section>
   <section>
     <h2>Начать можно с недели разбора</h2>
@@ -179,7 +303,7 @@
   <a class="next" href="#case-marking"><span>Следующий кейс</span><b>Одно окно вместо трёх программ</b></a>
 </div>
 <div class="view" id="case-erp" hidden>
-  <section class="chead"><div class="copy"><p class="meta"><span class="gain">Цель: −30 часов в месяц</span><span class="wip">В работе</span></p><h1>Переезд на новую учётную систему</h1><p class="lead">Производство работает в устаревшей программе. Её меняют, чтобы развивать учёт и связать его с другими системами.</p><p class="basis">Если 3 сотрудника вносят одно и то же повторно по 30 минут в день, за 20 рабочих дней это 30 часов.</p><div class="acts"><a class="btn" href="#contacts" data-call data-like="у нас похоже на ваш кейс «переход на новую учётную систему»">Запланировать звонок</a></div></div><img src="img/w_erp.webp" width="1400" height="900" alt="Данные переходят из старой системы в новую, собранную из модулей"></section>
+  <section class="chead"><div class="copy"><p class="meta"><span class="gain">Цель: −30 часов в месяц</span><span class="wip">В работе</span></p><h1>Переезд на новую учётную систему</h1><p class="lead">Производство работает в устаревшей программе. Её меняют, чтобы развивать учёт и связать его с другими системами.</p><p class="basis">Если на 3 рабочих местах вносят одно и то же повторно по 30 минут в день, за 20 рабочих дней это 30 часов.</p><div class="acts"><a class="btn" href="#contacts" data-call data-like="у нас похоже на ваш кейс «переход на новую учётную систему»">Запланировать звонок</a></div></div><img src="img/w_erp.webp" width="1400" height="900" alt="Данные переходят из старой системы в новую, собранную из модулей"></section>
   <section class="story">
     <div><h2>Что мешало</h2><p>У производства, склада и руководства разные требования к системе, и их нужно свести вместе.</p><p>Просто заменить программу мало: путаница переехала бы вместе с данными.</p></div>
     <div><h2>Что делаем</h2><ul class="yes"><li>Собираем требования производства, склада и руководства</li><li>Разбираем, какие процессы перенести, а какие упростить</li><li>Готовим обмен данными с остальными программами</li><li>Координируем всех участников перехода</li></ul></div>
@@ -198,14 +322,14 @@
   <div class="fgrid">
     <div class="now"><p id="now">Программы работают круглые сутки</p><div class="day" id="day" aria-hidden="true"></div></div>
     <nav aria-label="Кейсы"><b>Кейсы</b><a href="#case-plan">План производства</a><a href="#case-marking">Маркировка</a><a href="#case-tasks">Заявки и&nbsp;учёт времени</a><a href="#case-desk">Рабочая среда</a><a href="#case-park">Транспорт и&nbsp;люди</a><a href="#case-erp">Новая учётная система</a></nav>
-    <nav aria-label="О работе"><b>О&nbsp;работе</b><a href="#how">Как работаем</a><a href="#price">Цены</a><a href="#faq">Частые вопросы</a></nav>
+    <nav aria-label="О работе"><b>О&nbsp;работе</b><a href="#approach">Подход</a><a href="#blog">Статьи</a><a href="#how">Как работаем</a><a href="#price">Цены</a><a href="#faq">Частые вопросы</a></nav>
     <nav aria-label="Связь"><b>Связь</b><a href="#contacts" data-call>Запланировать звонок</a><a href="https://t.me/Dburlaku" target="_blank" rel="noopener">Телеграм @Dburlaku</a></nav>
   </div>
   <a class="big" href="#home" aria-label="Третья смена, на главную"><span aria-hidden="true">Третья смена</span></a>
   <div class="fend"><span id="year">© Третья смена</span><span>Точную цену внедрения назовём до начала работы</span></div>
 </footer>
 
-<script src="app.js?v=12"></script>
+<script src="app.js?v=16"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id!=='scrub')was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
