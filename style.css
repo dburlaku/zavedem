@@ -94,7 +94,7 @@ footer nav{display:flex;flex-direction:column;gap:0;margin:0}footer nav b{font-w
 .calm{padding:0;height:calc(100svh - 64px + 3*78vh);background:#ecebe6;color:var(--ink)}
 .calm .pin2{position:sticky;top:64px;height:calc(100svh - 64px);min-height:540px;overflow:hidden;isolation:isolate}
 .calm canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.calm .copy{position:absolute;left:max(var(--g),var(--w));top:50%;transform:translateY(-54%);width:min(37vw,540px)}
+.calm .copy{position:absolute;left:max(var(--g),var(--w));top:50%;transform:translateY(-54%);width:min(37vw,620px)}
 .calm .st{display:grid}.calm .st>*{grid-area:1/1;opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}.calm .st>.on{opacity:1;transform:none;visibility:visible;transition:opacity .5s .18s,transform .5s .18s}
 .calm h1,.calm .h{font-size:clamp(40px,4.9vw,80px);line-height:1.02;letter-spacing:-.04em;margin:0 0 clamp(18px,3vh,30px)}
 .calm .st p{font-size:19px;line-height:1.5;color:#4b4f50;max-width:31ch;margin:0}.calm .acts{margin-top:clamp(24px,4.4vh,44px)}

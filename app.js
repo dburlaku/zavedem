@@ -10,13 +10,15 @@ const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
   const PATH=[[0,1,'заявка'],[1,4,'сырьё'],[0,7,'план'],[1,10,'смена'],[0,13,'отгрузка']];
   const LOST=[[0,2,'простой','сверка'],[1,2,'переплата','остатки'],[0,5,'списание','заявки'],[1,6,'ожидание','закупка'],[0,9,'переделка','план'],[1,8,'поиск','смены'],[0,12,'звонки','отгрузка'],[1,13,'перенос','отчёты']];
   let seed=29;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  const B=[];for(let c=0;c<2;c++)for(let n=0;n<N;n++){const l=LOST.findIndex(q=>q[0]===c&&q[1]===n);B.push({c,n,l,dx:(rnd()-.5)*.95,a:(rnd()-.5)*.2,len:.72+rnd()*.5,ink:(z=>(c?[136,141,141]:[34,36,37]).map(v=>v+z))((rnd()-.5)*(c?62:26)),ph:rnd()*6})}
+  const B=[];for(let c=0;c<2;c++)for(let n=0;n<N;n++){const l=LOST.findIndex(q=>q[0]===c&&q[1]===n);B.push({c,n,l,dx:c?rnd()*.5-.28:rnd()*.42,a:(rnd()-.5)*.2,len:.72+rnd()*.42,ink:(z=>(c?[136,141,141]:[34,36,37]).map(v=>v+z))((rnd()-.5)*(c?62:26)),ph:rnd()*6})}
   B.sort((a,b)=>(a.l>=0)-(b.l>=0));
   let W,H,X,Y,bw,gap,sh,slim,cur=-1,raf=0,pos=calm?0:-1;
   const E=x=>{x=Math.max(0,Math.min(1,x));return x*x*x*(x*(6*x-15)+10)},mix=(a,b,t)=>a+(b-a)*t,mx3=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t)),rgb=a=>`rgb(${a.map(Math.round)})`;
   const DAY=[236,235,230],EVE=[227,220,208],NIGHT=[24,26,28],HOT=[239,74,29],PALE=[236,235,230],GREY=[150,155,155];
   const size=()=>{const q=Math.min(2,devicePixelRatio||1);W=pin.clientWidth;H=pin.clientHeight;slim=W<=1000;cv.width=W*q;cv.height=H*q;g.setTransform(q,0,0,q,0,0);
-    let w,top,bot;if(slim){const c=$('.copy',s);top=c.offsetTop+c.offsetHeight+30;bot=H-66;w=Math.min(W*.91,620);X=(W-w)/2}else{top=Math.max(26,H*.07);bot=H-Math.max(26,H*.07);w=Math.min(W*.42,760);X=W-w-Math.max(30,W*.045)}
+    /* края картинки совпадают с сеткой страницы: на широком экране это правая из двух колонок, как у карточек кейсов */
+    const edge=parseFloat(getComputedStyle($('header')).paddingLeft),col=Math.max(20,Math.min(36,innerWidth*.024));
+    let w,top,bot;if(slim){const c=$('.copy',s);top=c.offsetTop+c.offsetHeight+30;bot=H-66;X=edge;w=W-edge*2}else{top=26;bot=H-26;X=(W+col)/2;w=W-edge-X}
     Y=top;sh=(bot-top)/N;bw=w*.27;gap=w*.095};
   const target=()=>{const b=s.getBoundingClientRect();return Math.max(0,Math.min(3,(64-b.top)/(b.height-pin.offsetHeight)*3))};
   const colX=c=>X+c*(bw+gap);
@@ -31,7 +33,7 @@ const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
     g.globalAlpha=1;
     const spot={};
     for(const q of B){const k=1-a*.8-b*.2,wob=calm?0:Math.sin(n/1500+q.ph)*k*3;
-      let x=colX(q.c)+q.dx*bw*k*(slim?.5:.75)+wob,y=Y+q.n*sh,l=mix(bw,bw*q.len,k),h=sh-mix(3,0,c),r=q.a*k,col=mx3(q.ink,q.c?GREY:PALE,dark);
+      let x=colX(q.c)+q.dx*bw*k+(q.c?wob:Math.abs(wob)),y=Y+q.n*sh,l=mix(bw,bw*q.len,k),h=sh-mix(3,0,c),r=q.a*k,col=mx3(q.ink,q.c?GREY:PALE,dark);
       const on=PATH.findIndex(z=>z[0]===q.c&&z[1]===q.n);
       if(on<0&&q.l<0)col=mx3(col,bg,see*.62);
       if(on>=0){col=mx3(col,HOT,see*E(a*3-on*.35));spot[on]=[x,y+h/2,l]}
