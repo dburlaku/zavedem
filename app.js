@@ -63,13 +63,44 @@ const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
 
 /* Калькуляторы */
 const num=id=>Math.max(0,parseFloat($('#'+id).value.replace(/\s/g,'').replace(',','.'))||0);
-const small=()=>{const h=num('c-p')*num('c-h')*52/12;$('#c-out').innerHTML=`В месяц уходит<strong>${nf.format(h*num('c-r'))} ₽</strong>Это ${nf.format(h)} ч в месяц и ${nf.format(h*12*num('c-r'))} ₽ в год. Автоматизация вернёт часть этих часов, какую именно, скажем после разговора.`};
+const small=()=>{const h=num('c-p')*num('c-h')*52/12;$('#c-out').innerHTML=`<strong>${nf.format(h*num('c-r'))}\u00a0₽</strong>уходит в\u00a0месяц, это ${nf.format(h)}\u00a0ч.<br>За\u00a0год ${nf.format(h*12*num('c-r'))}\u00a0₽`};
 const med=()=>{const a=[['Списания',num('m-w')],['Срочные закупки',num('m-u')],['Простои',num('m-h')*num('m-c')]],s=a.reduce((x,y)=>x+y[1],0),m=Math.max(...a.map(x=>x[1]),1);
   $('#m-out').innerHTML=`Теряете в месяц<strong>${nf.format(s)} ₽</strong>${a.map(([n,v])=>`<div class="bar${v===m?' top':''}"><span>${n}</span><b>${nf.format(v)} ₽</b><i style="width:${v/m*100}%"></i></div>`).join('')}`};
 for(const i of['c-p','c-h','c-r'])$('#'+i).addEventListener('input',small);
 for(const i of['m-w','m-u','m-h','m-c'])$('#'+i).addEventListener('input',med);
 for(const i of['c-r','m-w','m-u','m-c'])$('#'+i).addEventListener('change',e=>{e.target.value=nf.format(num(i))});
 small();med();
+
+/* Неделя команды: закрашенный прямоугольник это люди × часы. Его тянут за угол, сумма считается от него */
+{
+  const box=$('#week'),area=$('.cells',box),cv=$('canvas',area),grab=$('.grab',area),g=cv.getContext('2d'),P=$('#c-p'),H=$('#c-h');
+  let W=0,HH=0,R=8,p=0,h=0,raf=0,drag=false,shown=calm;
+  const rows=n=>n<=8?8:n<=20?20:n<=50?50:99,DAY=8,gapD=()=>W<600?6:12;
+  const xOf=q=>{const d=(W-gapD()*4)/5,k=Math.min(4,Math.floor(Math.max(0,q-.001)/DAY));return k*(d+gapD())+(q-k*DAY)/DAY*d};
+  const hOf=x=>{const d=(W-gapD()*4)/5,k=Math.max(0,Math.min(4,Math.floor(x/(d+gapD()))));return k*DAY+Math.min(1,Math.max(0,(x-k*(d+gapD()))/d))*DAY};
+  const draw=()=>{const rh=HH/R,c=(W-gapD()*4)/40,s=W<600?1:rh>14?3:1;g.clearRect(0,0,W,HH);
+    for(let r=0;r<R;r++)for(let k=0;k<40;k++){const x=Math.floor(k/8)*(c*8+gapD())+(k%8)*c,y=r*rh,f=Math.max(0,Math.min(1,h-k))*Math.max(0,Math.min(1,p-r));
+      g.fillStyle='#d3d6d1';g.fillRect(x,y,c-s,rh-s);if(f>0){g.fillStyle='#ef4a1d';g.fillRect(x,y,(c-s)*Math.max(0,Math.min(1,h-k)),(rh-s)*Math.max(0,Math.min(1,p-r)))}}
+    const gx=xOf(h),gy=p*rh;grab.style.transform=`translate(${gx}px,${gy}px)`;grab.firstChild.style.cssText=gx>W-150?'left:auto;right:46px':''};
+  const step=()=>{raf=0;const tp=shown?num('c-p'):0,th=shown?Math.min(40,num('c-h')):0,e=calm||drag?1:.2;p+=(tp-p)*e;h+=(th-h)*e;if(Math.abs(tp-p)+Math.abs(th-h)<.01){p=tp;h=th}draw();if(p!==tp||h!==th)go()},go=()=>{if(!raf)raf=requestAnimationFrame(step)};
+  const set=(e,v)=>{const s=String(v).replace('.',e.type==='text'?',':'.');if(e.value!==s){e.value=s;e.dispatchEvent(new Event('input',{bubbles:true}))}};
+  const paint=e=>{const b=area.getBoundingClientRect();box.classList.add('used');set(P,Math.max(1,Math.min(R,Math.ceil((e.clientY-b.top)/HH*R-.15))));set(H,Math.max(1,Math.min(40,Math.round(hOf(e.clientX-b.left)+.2))))};
+  area.addEventListener('pointerdown',e=>{if(e.button||(e.pointerType!=='mouse'&&!e.target.closest('.grab')))return;e.preventDefault();drag=true;box.classList.add('drag');area.setPointerCapture(e.pointerId);if(!e.target.closest('.grab'))paint(e)});
+  area.addEventListener('pointermove',e=>drag&&paint(e));
+  for(const t of['pointerup','pointercancel','lostpointercapture'])area.addEventListener(t,()=>{drag=false;box.classList.remove('drag')});
+  area.addEventListener('click',e=>{if(e.pointerType!=='mouse'&&!e.target.closest('.grab'))paint(e)});
+  const LIM={'c-p':[1,99],'c-h':[1,40],'c-r':[50,99950]},btns=$$('.st3 button');
+  const word=(n,a,b,c)=>n%1?b:n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+  const sync=()=>{if(!drag)R=rows(num('c-p'));const q=num('c-p'),t=num('c-h');$('#l-p').textContent=word(q,'сотрудник','сотрудника','сотрудников');$('#l-h').textContent=word(t,'час','часа','часов')+' в\u00a0неделю у\u00a0каждого';
+    for(const i of['c-p','c-h','c-r']){const e=$('#'+i);e.style.setProperty('--c',Math.max(1,e.value.length))}
+    btns.forEach(b=>{const v=num(b.dataset.for),[a,z]=LIM[b.dataset.for];b.disabled=+b.dataset.by<0?v<=a:v>=z});go()};
+  btns.forEach(b=>b.onclick=()=>{const e=$('#'+b.dataset.for),[a,z]=LIM[b.dataset.for],v=Math.max(a,Math.min(z,num(e.id)+ +b.dataset.by));box.classList.add('used');set(e,e.id==='c-r'?nf.format(v):v)});
+  for(const i of['c-p','c-h'])$('#'+i).addEventListener('change',e=>set(e.target,Math.max(LIM[i][0],Math.min(LIM[i][1],num(i)))));
+  for(const i of['c-p','c-h','c-r'])$('#'+i).addEventListener('input',sync);$('#c-r').addEventListener('change',sync);
+  new ResizeObserver(()=>{const q=Math.min(2,devicePixelRatio||1);W=area.clientWidth;HH=area.clientHeight;if(!W)return;$('.days',box).style.gap=gapD()+'px';cv.width=W*q;cv.height=HH*q;g.setTransform(q,0,0,q,0,0);draw();go()}).observe(area);
+  new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){shown=true;o.disconnect();go()}},{threshold:.4}).observe(area);
+  sync();
+}
 
 /* Запись на звонок. CALL: адрес страницы записи (Google Календарь с Meet или другой сервис), она откроется в новом окне.
    Пока адрес пуст, кнопка внизу открывает готовое сообщение в Телеграме, остальные ведут к ней. */

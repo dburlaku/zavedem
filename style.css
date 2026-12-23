@@ -130,3 +130,17 @@ footer nav{display:flex;flex-direction:column;gap:0;margin:0}footer nav b{font-w
 @media(max-width:379px){.sheets h3{font-size:18px}.sheets .get{font-size:14px}}
 /* На страницах кейсов шапка тёмная, как их первый экран */
 .home:has(#home[hidden]) header{background:var(--night);color:#f3f3f0}
+/* Калькулятор рутины: неделя команды, строка это сотрудник, клетка это час */
+.wk{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3vw,40px) clamp(20px,2.4vw,36px);align-items:end}
+.wk .copy p{margin:0;max-width:44ch;color:var(--mut);font-size:18px}
+.wk .sum{border:0;padding:0;font-size:17px}.wk .sum strong{font-size:clamp(44px,6vw,86px);line-height:1;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.wk .grid,.wk .set{grid-column:1/-1}
+.wk .days{display:grid;grid-template-columns:repeat(5,1fr);font-size:15px;color:var(--mut);margin-bottom:8px}
+.cells{position:relative;height:clamp(230px,34vh,320px);cursor:crosshair;user-select:none;-webkit-user-select:none}.cells canvas{position:absolute;inset:0;width:100%;height:100%}
+.grab{position:absolute;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;cursor:nwse-resize;touch-action:none;font-style:normal}
+.grab::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--ink);border:3px solid #fff;transition:transform .15s}.grab:hover::before,.drag .grab::before{transform:scale(1.2)}
+.grab b{position:absolute;left:46px;top:11px;font-weight:550;font-size:16px;line-height:26px;padding:0 10px;background:var(--ink);color:#fff;border-radius:3px;white-space:nowrap;transition:opacity .3s;pointer-events:none}.used .grab b{opacity:0}
+.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(20px,2.4vw,36px)}
+.st3{display:grid;grid-template-columns:48px auto 48px 1fr;align-items:center}.st3 button{width:48px;height:48px;padding:0;border:0;background:none;color:#b8330c;font:500 30px/1 Geo,Golos,Arial,sans-serif;cursor:pointer;border-radius:3px;touch-action:manipulation}.st3 button:first-child{margin-left:-14px}.st3 button:hover{background:#d8dad5}.st3 button:disabled{color:#9a9e9c;background:none;cursor:default}
+.st3 input{width:calc(var(--c,1)*.66em + .3em)!important;text-align:center;text-decoration:none!important;font-size:clamp(28px,2.5vw,36px)}.st3 label{grid-column:1/-1;font-size:16px;line-height:1.35;color:var(--mut)}
+@media(max-width:760px){.wk{grid-template-columns:minmax(0,1fr)}.cells{height:240px}.set{grid-template-columns:minmax(0,1fr);gap:4px}.st3{grid-template-columns:48px 5.2em 48px 1fr}.st3 input{justify-self:center}.st3 label{grid-column:4;padding-left:10px}}

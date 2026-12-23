@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d1f20'/%3E%3Cpath fill='%23fff' d='M13 14h9v36h-9zM28 14h9v36h-9z'/%3E%3Cpath fill='%23ef4a1d' d='M43 14h9v36h-9z'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#1a1c1e">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body class="home">
 <a class="skip" href="#content">К содержанию</a>
@@ -51,14 +51,16 @@
     </div>
   </section>
 
-  <section class="calc">
-    <div class="copy"><h2>Сколько стоит ваша рутина</h2><p>Возьмите одну задачу, которую делают руками каждую неделю. Числа стоят для примера, впишите свои.</p>
-      <div class="fields">
-        <label for="c-p">Людей на задаче<input id="c-p" type="number" inputmode="numeric" min="1" max="99" value="2"></label>
-        <label for="c-h">Часов в неделю у каждого<input id="c-h" type="number" inputmode="decimal" min="0" max="60" value="6"></label>
-        <label for="c-r">Стоимость часа, ₽<input id="c-r" type="text" inputmode="numeric" autocomplete="off" maxlength="11" value="500"></label>
-      </div></div>
+  <section class="calc wk">
+    <div class="copy"><h2>Сколько стоит ваша рутина</h2><p>Это рабочая неделя команды: строка это сотрудник, клетка это час. Закрасьте часы, которые уходят на одну ручную задачу.</p></div>
     <output class="sum" id="c-out" for="c-p c-h c-r"></output>
+    <div class="grid" id="week"><div class="days" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span></div>
+      <div class="cells"><canvas aria-hidden="true"></canvas><i class="grab" aria-hidden="true"><b>Потяните</b></i></div></div>
+    <div class="set">
+      <div class="st3"><button type="button" data-for="c-p" data-by="-1" aria-label="Меньше сотрудников">−</button><input id="c-p" type="number" inputmode="numeric" min="1" max="99" value="2" aria-labelledby="l-p"><button type="button" data-for="c-p" data-by="1" aria-label="Больше сотрудников">+</button><label id="l-p" for="c-p">сотрудника</label></div>
+      <div class="st3"><button type="button" data-for="c-h" data-by="-1" aria-label="Меньше часов">−</button><input id="c-h" type="number" inputmode="decimal" min="0.5" max="40" step="0.5" value="6" aria-labelledby="l-h"><button type="button" data-for="c-h" data-by="1" aria-label="Больше часов">+</button><label id="l-h" for="c-h">часов в неделю у каждого</label></div>
+      <div class="st3"><button type="button" data-for="c-r" data-by="-50" aria-label="Дешевле час">−</button><input id="c-r" type="text" inputmode="numeric" autocomplete="off" maxlength="6" value="500" aria-labelledby="l-r"><button type="button" data-for="c-r" data-by="50" aria-label="Дороже час">+</button><label id="l-r" for="c-r">₽ стоит час работы</label></div>
+    </div>
   </section>
 
   <section class="how" id="how"><h2>Что вы получаете на каждом шаге</h2><ol class="sheets">
@@ -203,7 +205,7 @@
   <div class="fend"><span id="year">© Третья смена</span><span>Точную цену внедрения назовём до начала работы</span></div>
 </footer>
 
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id!=='scrub')was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
